@@ -8,6 +8,16 @@ services:
     depends_on:
       - backend
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ACCOUNT_GRPC_TARGET: account:50051
+    depends_on:
+      - account
     ports:
       - "8081:8000"
+  account:
+    build:
+      context: .
+      dockerfile: account/Dockerfile

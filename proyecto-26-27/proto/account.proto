@@ -1,0 +1,9 @@
+syntax = "proto3";
+package llamachat.account;
+
+// Contrato mínimo inicial: las operaciones de cuenta se definirán después.
+service AccountService {
+  rpc Ping(PingRequest) returns (PingReply);
+}
+message PingRequest { string message = 1; }
+message PingReply { string message = 1; }

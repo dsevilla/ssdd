@@ -31,3 +31,19 @@ Para otros agentes, consultar https://github.github.com/spec-kit/integrations/;
 la integración concreta y su sintaxis dependen del agente. Las specs son archivos
 Markdown compartibles. El estado local `.specify/feature.json` no se versiona:
 al retomar una funcionalidad hay que comprobar qué directorio está seleccionado.
+
+## Servicio de cuentas: primer ejemplo gRPC
+
+Compose incluye `account`, un servidor gRPC interno. El contrato compartido
+[`proto/account.proto`](proto/account.proto) define únicamente `Ping`; los
+stubs de servidor y cliente se generan al construir las imágenes. Para comprobar
+la llamada real desde el backend HTTP:
+
+```bash
+curl http://localhost:8081/api/account/ping
+```
+
+La respuesta esperada es `{"message":"ping"}`. Es un ejemplo de comunicación,
+no autentica ni gestiona cuentas. Las operaciones de contraseñas, usuarios,
+perfiles y créditos, sus contratos y la base de datos se desarrollarán más
+adelante. La conexión gRPC es interna y de desarrollo, sin TLS.
