@@ -1,0 +1,13 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8000"
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+  backend:
+    build: ./backend
+    ports:
+      - "8081:8000"

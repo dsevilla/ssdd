@@ -1,0 +1,19 @@
+:root { color-scheme: dark; }
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #192640 0, #0d1320 55%);
+  color: #e6edf7;
+}
+.navbar { border-bottom: 1px solid #33425a; background: #111a2a !important; }
+.navbar-brand { display: flex; align-items: center; gap: .65rem; font-weight: 650; letter-spacing: .01em; }
+.brand-mark { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .6rem; background: #4774d6; color: white; font-size: 1rem; }
+.login-card { max-width: 28rem; margin-top: clamp(2rem, 8vh, 5rem); background: #182337; border-color: #35435b; border-radius: 1rem; box-shadow: 0 1rem 3rem #0004; }
+.chat-layout { width: 100%; padding: 2rem clamp(1.25rem, 5vw, 4rem); }
+.chat-content { width: 100%; }
+.chat-panel { min-height: 45vh; padding: 1rem 0; }
+.chat-input:disabled { border: 0; border-radius: 0; padding: .75rem 0; background: transparent; box-shadow: none; resize: vertical; }
+.form-control:disabled { background-color: #202c3e; }
+.text-secondary { color: #aab8ca !important; }
+a { color: #a9c5ff; }
+
+.message-label { display: block; width: 100%; padding-top: 1.25rem; border-top: 1px solid #35435b; }

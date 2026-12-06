@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block main_class %}chat-layout{% endblock %}
+{% block content %}
+<div class="chat-content">
+<div class="d-flex flex-wrap gap-2 mb-4"><h1 class="h3 me-auto">Conversación</h1><button class="btn btn-outline-secondary" disabled>Sesiones</button><button class="btn btn-outline-secondary" disabled>Comprar créditos</button><button class="btn btn-outline-secondary" disabled>Perfil</button><button class="btn btn-outline-secondary" disabled>Salir</button></div>
+<section class="chat-panel" aria-label="Conversación"><p class="text-secondary">Las peticiones y respuestas aparecerán aquí.</p></section>
+<label class="form-label message-label" for="message">Mensaje</label><textarea id="message" class="form-control chat-input" rows="3" disabled></textarea><button class="btn btn-primary mt-2" disabled>Enviar</button>
+<p class="text-secondary mt-3">Vista inicial; la conversación y las acciones están pendientes de implementar.</p>
+</div>
+{% endblock %}

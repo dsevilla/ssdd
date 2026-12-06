@@ -1,0 +1,7 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+jinja2>=3.1,<4
+httpx>=0.27,<1
+wtforms>=3.2,<4
+python-multipart>=0.0.20,<1
+email-validator>=2,<3
