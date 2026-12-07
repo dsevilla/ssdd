@@ -35,7 +35,8 @@ al retomar una funcionalidad hay que comprobar qué directorio está seleccionad
 ## Servicio de cuentas: primer ejemplo gRPC
 
 Compose incluye `account`, un servidor gRPC interno. El contrato compartido
-[`proto/account.proto`](proto/account.proto) define únicamente `Ping`; los
+[`proto/account.proto`](proto/account.proto) define `Ping` y declara
+`VerifyCredentials`, pendiente de implementar; los
 stubs de servidor y cliente se generan al construir las imágenes. Para comprobar
 la llamada real desde el backend HTTP:
 
@@ -44,6 +45,6 @@ curl http://localhost:8081/api/account/ping
 ```
 
 La respuesta esperada es `{"message":"ping"}`. Es un ejemplo de comunicación,
-no autentica ni gestiona cuentas. Las operaciones de contraseñas, usuarios,
-perfiles y créditos, sus contratos y la base de datos se desarrollarán más
+no autentica ni gestiona cuentas. La verificación de credenciales, las demás
+operaciones de usuarios, perfiles y créditos, sus contratos y la base de datos se desarrollarán más
 adelante. La conexión gRPC es interna y de desarrollo, sin TLS.

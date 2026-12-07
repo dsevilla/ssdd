@@ -1,9 +1,20 @@
 syntax = "proto3";
 package llamachat.account;
 
-// Contrato mínimo inicial: las operaciones de cuenta se definirán después.
+// Contrato inicial: el grupo completará la verificación de credenciales.
 service AccountService {
   rpc Ping(PingRequest) returns (PingReply);
+  rpc VerifyCredentials(VerifyCredentialsRequest) returns (VerifyCredentialsReply);
 }
 message PingRequest { string message = 1; }
 message PingReply { string message = 1; }
+
+message VerifyCredentialsRequest {
+  string email = 1;
+  string password = 2;
+}
+message VerifyCredentialsReply {
+  bool valid = 1;
+  // Identificador del usuario solo cuando las credenciales son válidas.
+  string user_id = 2;
+}
