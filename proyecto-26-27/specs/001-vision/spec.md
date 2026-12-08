@@ -1,18 +1,17 @@
 # Llamachat: visión inicial
 
-**Estado: borrador incompleto para el profesorado.**
+Llamachat será una aplicación distribuida para que varios usuarios mantengan
+conversaciones con un modelo de lenguaje. Dispondrá de una interfaz web y una
+API de conversación con un alcance de compatibilidad con OpenAI que habrá que
+concretar. Cada usuario dispondrá de créditos y podrá renovarlos mediante una
+compra simulada.
 
-Llamachat permitirá que varios usuarios mantengan conversaciones con un modelo
-LLM y gestionen créditos mediante una compra simulada. Tendrá una interfaz web y
-una API; el grupo refinará los requisitos y desarrollará la implementación.
+El proyecto debe poder utilizar un proveedor LLM simulado y evolucionar para
+admitir otros proveedores. El frontend debe poder sustituirse respetando los
+contratos que se acuerden. La identidad, las conversaciones y los créditos se
+desarrollarán progresivamente; las decisiones, requisitos y comprobaciones se
+registrarán en el repositorio.
 
-## Punto de partida
-
-Se proporciona una maqueta de frontend y un backend con rutas de comprobación,
-con Dockerfiles y Compose. No están implementados el login, la conversación, los
-créditos ni el almacenamiento de sesiones.
-
-## Pendiente
-
-Requisitos, límites, contratos, reparto de trabajo y criterios de aceptación que
-el profesorado entregará. El contenido debe revisarse antes de usarlo en clase.
+El [punto de partida](../002-esqueleto-inicial/spec.md) concreta lo que ya se
+proporciona. Las prácticas posteriores refinarán esta visión en incrementos;
+no se presupone que todas las capacidades estén implementadas inicialmente.
