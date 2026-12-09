@@ -25,3 +25,5 @@ services:
     build: ./llm
   broker:
     build: ./broker
+  purchases:
+    build: ./purchases

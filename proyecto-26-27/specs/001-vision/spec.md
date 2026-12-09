@@ -6,6 +6,11 @@ API de conversación con un alcance de compatibilidad con OpenAI que habrá que
 concretar. Cada usuario dispondrá de créditos y podrá renovarlos mediante una
 compra simulada.
 
+Las conversaciones y el accounting utilizarán almacenamientos diferenciados.
+Los servicios de cuentas y compras podrán acceder a la base de accounting, y se
+contempla que el broker acceda a la de conversaciones. Los servicios de backend
+deberán poder funcionar con varias réplicas; el diseño se refinará en las specs.
+
 El proyecto debe poder utilizar un proveedor LLM simulado y evolucionar para
 admitir otros proveedores. El frontend debe poder sustituirse respetando los
 contratos que se acuerden. La identidad, las conversaciones y los créditos se

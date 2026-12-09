@@ -2,8 +2,8 @@
 
 Punto de partida con frontend FastAPI, Jinja y Bootstrap, backend FastAPI,
 servicio gRPC de cuentas y proveedor LLM simulado en contenedores separados.
-Incluye también un gestor de peticiones inicialmente vacío. La interfaz es una
-maqueta: el recorrido del chat aún debe implementarse.
+Incluye también un gestor de peticiones y un servicio de compras inicialmente
+vacíos. La interfaz es una maqueta: el recorrido del chat aún debe implementarse.
 
 ```bash
 make
@@ -61,7 +61,16 @@ reparto de responsabilidades y sus contratos están por definir. El backend
 todavía no lo utiliza. Este gestor de aplicación no es un broker de mensajería;
 el posible uso de NATS/JetStream para operaciones asíncronas se estudiará aparte.
 
-La base de datos no viene inicializada ni incluida en Compose. Cuando se aborde
+## Compras y bases de datos
+
+El servicio `purchases` está preparado en Compose con `/health`; los endpoints
+de creación y consulta responden `501` mientras no estén implementados. En P6
+se desarrollará la compra asíncrona con estado consultable y varias réplicas.
+
+Se prevén dos almacenamientos diferenciados: uno para conversaciones y otro de
+accounting compartido por los servicios de cuentas y compras. El broker podrá
+acceder al de conversaciones. Ninguna base está incluida en Compose ni
+inicializada en el esqueleto. Cuando se aborde
 la práctica de datos, cada grupo preparará PostgreSQL o MongoDB y decidirá cómo
 inicializar su estructura. La [guía de inicialización](docs/inicializacion-bd.md)
 recoge los conceptos y posibles mecanismos sin proporcionar una solución cerrada.

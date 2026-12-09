@@ -27,7 +27,11 @@ los servicios y dos formas de comunicación antes de completar la aplicación.
 - **INI-RF-06**: un gestor de peticiones independiente arranca y ofrece una
   comprobación de salud. Todavía no gestiona peticiones ni comprueba créditos.
   Sus responsabilidades y contratos se concretarán durante las prácticas.
+- **INI-RF-07**: un servicio de compras independiente arranca y ofrece una
+  comprobación de salud. La creación y consulta de compras están pendientes de
+  implementar y responden explícitamente que aún no están disponibles.
 
 El chat todavía no conecta los servicios. Login real, sesiones, usuarios,
 conversaciones persistentes, créditos, proveedor real y despliegue en Kubernetes
-son trabajo posterior. Esta spec no fija el diseño de esas ampliaciones.
+son trabajo posterior. No se incluyen las bases de accounting ni conversaciones.
+Esta spec no fija el diseño de esas ampliaciones.
