@@ -10,7 +10,8 @@ El usuario accederá de dos formas: desde el chat web con su sesión, o desde un
 programa externo mediante una API REST de conversación y una clave personal.
 El usuario podrá obtener y revocar o sustituir esa clave. La API admitirá un
 subconjunto documentado de OpenAI, inicialmente sin streaming; el grupo
-proporcionará un cliente que permita comprobarlo desde fuera del clúster.
+proporcionará un cliente que permita comprobarlo desde otro equipo de la red,
+sin exigir que ese cliente tenga acceso a `kubectl` o al kubeconfig.
 
 Las conversaciones y el accounting utilizarán almacenamientos diferenciados.
 Los servicios de cuentas y compras podrán acceder a la base de accounting, y se
