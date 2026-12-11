@@ -18,6 +18,8 @@ los servicios y dos formas de comunicación antes de completar la aplicación.
   puede consultar una ruta de información del segundo. Comprobar `/backend-info`.
 - **INI-RF-03**: el backend puede llamar mediante gRPC al `Ping` del servicio
   de cuentas. Comprobar `/api/account/ping`; no implica gestión de cuentas.
+  El contrato también declara `VerifyCredentials`, cuya implementación inicial
+  responde `UNIMPLEMENTED`; completar el login corresponde a una práctica posterior.
 - **INI-RF-04**: un proveedor simulado separado acepta mensajes mediante HTTP y
   devuelve una respuesta predecible. Comprobar `/health` y una petición a
   `/v1/chat/completions` como se indica en el README. Su contrato es un
@@ -33,5 +35,6 @@ los servicios y dos formas de comunicación antes de completar la aplicación.
 
 El chat todavía no conecta los servicios. Login real, sesiones, usuarios,
 conversaciones persistentes, créditos, proveedor real y despliegue en Kubernetes
-son trabajo posterior. No se incluyen las bases de accounting ni conversaciones.
+son trabajo posterior. La API externa compatible con OpenAI y las claves de
+usuario también están pendientes. No se incluyen las bases de accounting ni conversaciones.
 Esta spec no fija el diseño de esas ampliaciones.
