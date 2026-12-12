@@ -6,8 +6,9 @@ las decisiones de partida, no una transcripción de una sesión anterior con IA.
 
 ## Objetivo
 
-Disponer de una base pequeña en contenedores que permita reconocer la interfaz,
-los servicios y dos formas de comunicación antes de completar la aplicación.
+Disponer de una base pequeña, empaquetada de forma reproducible, que permita
+reconocer la interfaz, los servicios y dos formas de comunicación antes de
+completar la aplicación.
 
 ## Alcance y comprobaciones
 
@@ -24,8 +25,10 @@ los servicios y dos formas de comunicación antes de completar la aplicación.
   devuelve una respuesta predecible. Comprobar `/health` y una petición a
   `/v1/chat/completions` como se indica en el README. Su contrato es un
   subconjunto docente, no compatibilidad completa con OpenAI.
-- **INI-RF-05**: los servicios anteriores pueden construirse y arrancarse con
-  Docker Compose. Comprobar `docker compose up --build` y el estado de servicios.
+- **INI-RF-05**: los servicios anteriores se construyen y arrancan juntos en un
+  solo equipo con una orden. En el esqueleto se hace con Docker Compose:
+  comprobar `docker compose up --build` y el estado de servicios. Es la forma
+  de ejecución inicial, no el entorno final.
 - **INI-RF-06**: un gestor de peticiones independiente arranca y ofrece una
   comprobación de salud. Todavía no gestiona peticiones ni comprueba créditos.
   Sus responsabilidades y contratos se concretarán durante las prácticas.
@@ -34,7 +37,8 @@ los servicios y dos formas de comunicación antes de completar la aplicación.
   implementar y responden explícitamente que aún no están disponibles.
 
 El chat todavía no conecta los servicios. Login real, sesiones, usuarios,
-conversaciones persistentes, créditos, proveedor real y despliegue en Kubernetes
-son trabajo posterior. La API externa compatible con OpenAI y las claves de
+conversaciones persistentes, créditos, proveedor real y ejecución distribuida
+(instancias repartidas, recuperación y actualización, véase la visión) son
+trabajo posterior. La API externa compatible con OpenAI y las claves de
 usuario también están pendientes. No se incluyen las bases de accounting ni conversaciones.
 Esta spec no fija el diseño de esas ampliaciones.
