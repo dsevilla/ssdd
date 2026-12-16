@@ -1,31 +1,22 @@
-#! /usr/bin/env make -f
-SUBDIRS = frontend backend backend-grpc backend-rest
+.DEFAULT_GOAL := setup
+.PHONY: setup feature up up-llm down historial
 
-all: $(SUBDIRS)
+export FEATURE
 
-run-devel:
-	docker-compose -f docker-compose-devel.yml up
+setup:
+	@python3 tools/restore-feature.py
 
-containers: $(SUBDIRS)
-	for i in $(SUBDIRS); do \
-		$(MAKE) -C $$i $@; \
-	done
+feature:
+	@python3 tools/restore-feature.py --select-env
 
-frontend:
-	$(MAKE) -C $@
+up: setup
+	docker compose up --build
 
-backend:
-	$(MAKE) -C $@
+up-llm: setup
+	docker compose -f compose.yaml -f compose.llm.yaml up --build
 
-backend-grpc:
-	$(MAKE) -C $@
+down:
+	docker compose down
 
-backend-rest:
-	$(MAKE) -C $@
-
-clean:
-	for i in $(SUBDIRS); do \
-		$(MAKE) -C $$i $@; \
-	done
-
-.PHONY: all run-devel containers frontend backend backend-grpc backend-rest clean
+historial:
+	python3 tools/informe-historial.py

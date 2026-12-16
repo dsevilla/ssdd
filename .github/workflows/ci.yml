@@ -1,0 +1,19 @@
+name: CI de Llamachat
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  comprobar:
+    name: Construir, probar y arrancar
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Comprobar el proyecto
+        run: bash proyecto/ci/comprobar.sh

@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ejemplo-p2
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: ejemplo-p2
+spec:
+  replicas: 1                    # Número de copias deseado.
+  selector:
+    matchLabels:
+      app: web                   # El Deployment gestiona pods con esta etiqueta.
+  template:
+    metadata:
+      labels:
+        app: web                 # Debe coincidir con el selector anterior.
+    spec:
+      containers:
+        - name: web
+          image: nginx:1.27.5-alpine
+          ports:
+            - containerPort: 80  # Puerto donde escucha Nginx en el contenedor.
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: ejemplo-p2
+spec:
+  selector:
+    app: web                     # El Service encuentra los pods por su etiqueta.
+  ports:
+    - port: 80                   # Puerto del Service dentro del clúster.
+      targetPort: 80             # Puerto del contenedor que recibe las peticiones.

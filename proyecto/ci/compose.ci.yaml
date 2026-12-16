@@ -1,0 +1,6 @@
+# En el CI no se publica ningún puerto: las pruebas van por la red de Compose
+services:
+  frontend:
+    ports: !reset []
+  backend:
+    ports: !reset []

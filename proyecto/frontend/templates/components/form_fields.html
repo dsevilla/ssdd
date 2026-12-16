@@ -1,0 +1,11 @@
+{% macro render_field(field, errors) %}
+<div class="mb-3">
+  {{ field.label(class_="form-label") }}
+  {{ field(class_="form-control" ~ (" is-invalid" if errors else ""), autocomplete="off", **{"aria-describedby": field.id ~ "-errors"} if errors else {}) }}
+  {% if errors %}
+  <div id="{{ field.id }}-errors" class="invalid-feedback">
+    {% for error in errors %}<div>{{ error }}</div>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endmacro %}

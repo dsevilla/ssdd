@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% from "components/form_fields.html" import render_field %}
+{% block content %}
+<div class="card mx-auto p-4 login-card">
+  <h1 class="h3">Entrar en Llamachat</h1>
+  <p>Ejemplo de formulario: el acceso aún no está implementado.</p>
+  {% if valid %}<div class="alert alert-info">Formulario válido. La autenticación está pendiente.</div>{% endif %}
+  <form method="post" action="/login" novalidate>
+    {{ render_field(form.email, errors.get("email", [])) }}
+    {{ render_field(form.password, errors.get("password", [])) }}
+    <button class="btn btn-primary" type="submit">Comprobar formulario</button>
+  </form>
+  <a class="mt-3" href="/chat">Ver maqueta del chat</a>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+# Proveedor real en CPU (opcional): sustituye al simulado sin cambiar código.
+# Uso: make up-llm   (véase el README, «Proveedor LLM real en CPU»)
+services:
+  llm:
+    build: !reset null
+    # Imagen fijada por su resumen, para que todos los grupos usen la misma
+    image: ghcr.io/ggml-org/llama.cpp@sha256:5fc51507788384a3ff965ce5a9e970a26e6d2d8a869c10447834c320018f5f2a
+    command: >-
+      -hf ${LLM_MODEL:-Qwen/Qwen2.5-1.5B-Instruct-GGUF:Q4_K_M}
+      --host 0.0.0.0 --port 8000 -c 4096 -n 256
+    environment:
+      LLAMA_CACHE: /modelos
+    volumes:
+      # El modelo se descarga una vez y se conserva al borrar el contenedor
+      - modelos:/modelos
+
+  # Un modelo en CPU es lento: quien lo llame necesita esperar más
+  frontend:
+    environment:
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-90}
+  backend:
+    environment:
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-90}
+  broker:
+    environment:
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-90}
+
+volumes:
+  modelos:

@@ -1,0 +1,29 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8000"
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      - backend
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      ACCOUNT_GRPC_TARGET: account:50051
+    depends_on:
+      - account
+    ports:
+      - "8081:8000"
+  account:
+    build:
+      context: .
+      dockerfile: account/Dockerfile
+  llm:
+    build: ./llm
+  broker:
+    build: ./broker
+  purchases:
+    build: ./purchases
