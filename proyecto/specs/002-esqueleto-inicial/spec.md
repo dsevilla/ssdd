@@ -25,10 +25,11 @@ completar la aplicación.
   devuelve una respuesta predecible. Comprobar `/health` y una petición a
   `/v1/chat/completions` como se indica en el README. Su contrato es un
   subconjunto docente, no compatibilidad completa con OpenAI.
-- **INI-RF-05**: los servicios anteriores se construyen y arrancan juntos en un
-  solo equipo con una orden. En el esqueleto se hace con Docker Compose:
-  comprobar `docker compose up --build` y el estado de servicios. Es la forma
-  de ejecución inicial, no el entorno final.
+- **INI-RF-05**: los servicios se construyen y ejecutan en un solo equipo con
+  Docker Compose. El grupo elige cuáles arrancar; `frontend` inicia también
+  `backend` y `account` por sus dependencias. Comprobar la selección en la orden
+  y el estado de los servicios. Es la forma inicial de ejecución, no el entorno
+  final.
 - **INI-RF-06**: un gestor de peticiones independiente arranca y ofrece una
   comprobación de salud. Todavía no gestiona peticiones ni comprueba créditos.
   Sus responsabilidades y contratos se concretarán durante las prácticas.
@@ -44,7 +45,7 @@ completar la aplicación.
   y la construcción de los servicios al evolucionar el proyecto.
 - **INI-RF-09**: el repositorio trae un CI básico con las comprobaciones de la
   [spec de integración continua](../005-integracion-continua/spec.md).
-- **INI-RF-10**: opcionalmente, `make up-llm` sustituye el proveedor simulado por
+- **INI-RF-10**: opcionalmente, Compose con `compose.llm.yaml` sustituye el proveedor simulado por
   un modelo pequeño en CPU con la misma API. El modelo se descarga la primera vez
   en un volumen, fuera de la imagen y de Git, y se conserva entre arranques.
   Comprobar una petición a `/v1/chat/completions` como se indica en el README.

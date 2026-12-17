@@ -7,15 +7,15 @@ vacíos. La interfaz es una maqueta: el recorrido del chat aún debe implementar
 
 ```bash
 make
-make up
+docker compose up --build frontend llm broker purchases
 ```
 
 Abrir http://localhost:8080 para ver el login y la maqueta de chat;
 http://localhost:8080/backend-info comprueba la llamada al backend y
-http://localhost:8081/docs muestra la API inicial. Para parar: `make down`.
-`make` prepara el estado local de Spec Kit; `make up` también lo prepara antes
-de construir y arrancar Compose. Si se usa `docker compose` directamente, ejecutar
-antes `make` para restaurar ese estado en una copia nueva.
+http://localhost:8081/docs muestra la API inicial. Para parar: `docker compose down`.
+`make` prepara el estado local de Spec Kit. Compose construye y arranca los
+servicios indicados; `frontend` arranca también sus dependencias `backend` y
+`account`. Consultad `compose.yaml` y elegid los servicios que necesitéis.
 
 Para el primer clúster y el paso posterior a Kubernetes, consulta la
 [guía de P2–P3](docs/kubernetes/README.md).
@@ -67,13 +67,13 @@ conectarlos es trabajo posterior.
 ## Proveedor LLM real en CPU (opcional)
 
 ```bash
-make up-llm
+docker compose -f compose.yaml -f compose.llm.yaml up --build frontend llm broker purchases
 ```
 
 `compose.llm.yaml` sustituye el servicio `llm` simulado por el servidor de
 `llama.cpp` con el modelo Qwen2.5 1.5B Instruct. Ofrece la misma API, así que
 los demás servicios no cambian. La orden anterior para probar el proveedor sirve
-igual, y `make up` vuelve al simulado.
+igual, y `docker compose up --build llm` vuelve al simulado.
 
 Necesitáis unos 2 GB de disco (imagen y modelo) y 1,5 GB de memoria libre. Sin
 GPU, un párrafo puede tardar más de 20 segundos, y el modelo se equivoca a
@@ -85,7 +85,7 @@ El modelo (1,1 GB) no está en la imagen ni en Git. Se descarga la **primera vez
 que arranca el servicio y se guarda en un **volumen** de Docker, `modelos`:
 
 - un volumen es almacenamiento que gestiona Docker fuera del contenedor, así que
-  **se conserva** al borrar o recrear el contenedor (`make down`)
+  **se conserva** al borrar o recrear el contenedor (`docker compose down`)
 - la imagen queda pequeña y se puede cambiar de modelo sin reconstruirla
 - mientras se descarga y carga, el servicio aún no responde: miradlo con
   `docker compose logs -f llm`
@@ -98,8 +98,9 @@ docker volume rm proyecto_modelos
 ```
 
 Se puede elegir otro modelo en formato GGUF con
-`LLM_MODEL=repositorio:cuantización make up-llm`. `LLM_TIMEOUT` indica los
-segundos que debe esperar vuestro código al proveedor (90 con `make up-llm`).
+`LLM_MODEL=repositorio:cuantización` delante de la orden de Compose anterior.
+`LLM_TIMEOUT` indica los segundos que debe esperar vuestro código al proveedor
+(90 con la configuración del proveedor real).
 
 ## Gestor de peticiones
 

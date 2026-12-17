@@ -35,7 +35,7 @@ Spec Kit usa un estado local en `.specify/feature.json` para seleccionar la
 funcionalidad activa. Ese archivo está ignorado por Git; la carpeta de la spec
 sí debe estar versionada. Tras clonar o descargar el proyecto, ejecutad `make`:
 si falta el estado, selecciona vuestra spec con número mayor (de la `006` en
-adelante) o, si aún no tenéis ninguna, la del esqueleto (`002`); si hay una selección válida, la conserva. `make up` también lo ejecuta.
+adelante) o, si aún no tenéis ninguna, la del esqueleto (`002`); si hay una selección válida, la conserva.
 El comando muestra qué carpeta ha quedado seleccionada.
 
 Elegir la de número mayor es una aproximación: si estabais trabajando en una

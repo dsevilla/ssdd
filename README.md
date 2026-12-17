@@ -38,7 +38,7 @@ completas están en la primera práctica.
 ## Modelo de lenguaje
 
 El proyecto trae un proveedor **simulado**, que responde al instante y es el que
-usan las pruebas y el CI. Opcionalmente, `make up-llm` (desde `proyecto/`) lo
+usan las pruebas y el CI. Opcionalmente, Compose con `compose.llm.yaml` (desde `proyecto/`) lo
 sustituye por un modelo real pequeño en CPU, Qwen2.5 1.5B. La primera vez
 descarga 1,1 GB en un volumen de Docker, que se conserva entre arranques.
 Requisitos, volumen y opciones, en el [README del proyecto](proyecto/README.md).

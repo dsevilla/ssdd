@@ -1,5 +1,5 @@
 # Proveedor real en CPU (opcional): sustituye al simulado sin cambiar código.
-# Uso: make up-llm   (véase el README, «Proveedor LLM real en CPU»)
+# Uso: `docker compose -f compose.yaml -f compose.llm.yaml up` (véase el README)
 services:
   llm:
     build: !reset null
