@@ -18,6 +18,8 @@ kubectl config get-contexts
 kubectl --context k3d-llamachat get nodes -o wide
 ```
 
+`--agents 0` crea inicialmente solo el servidor; después añadimos un agente para observar ambos nodos. k3d registra el contexto `k3d-llamachat` para el clúster `llamachat`: comprobadlo con `kubectl config get-contexts` y adaptadlo si elegisteis otro nombre.
+
 La opción `-p` publica el puerto 30080 en vuestro equipo; se usará en P5 y por
 sí sola no expone ningún servicio. Esperad a que ambos nodos estén `Ready`. El servidor administra el clúster;
 el agente es otro nodo que puede ejecutar cargas. Un pod es la unidad que
@@ -26,7 +28,7 @@ que el despliegue lo indique.
 
 ## Desplegar la web
 
-Desde la raíz de `proyecto`, leed [ejemplo-web.yaml](ejemplo-web.yaml):
+Desde la raíz del repositorio (el directorio que contiene `proyecto/`), leed [ejemplo-web.yaml](ejemplo-web.yaml):
 
 ```bash
 kubectl --context k3d-llamachat apply -f docs/kubernetes/ejemplo-web.yaml
@@ -83,6 +85,8 @@ de imagen, arranque de contenedor o comunicación entre servicios antes de
 cambiar los manifiestos. No hay persistencia ni autenticación real en esta etapa.
 
 ## P7: observar y tolerar la caída de Redis
+
+Ejecutad las órdenes de esta sección desde la raíz del repositorio.
 
 [observabilidad.yaml](observabilidad.yaml) despliega Prometheus y Jaeger;
 [redis-sentinel.yaml](redis-sentinel.yaml), un Redis con primario, réplica y

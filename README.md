@@ -5,6 +5,8 @@ Código para la asignatura Sistemas Distribuidos de la UMU, curso 26-27.
 - [`proyecto/`](proyecto/README.md): esqueleto de Llamachat y sus
   especificaciones, el punto de partida de las prácticas
 
+- [`docs/kubernetes/`](docs/kubernetes/README.md): guía y manifiestos de apoyo para las prácticas
+
 El material de clase se publica en <https://dsevilla.github.io/ssdd/>.
 
 ## Crear el repositorio del grupo
