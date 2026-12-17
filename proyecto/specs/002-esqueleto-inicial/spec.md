@@ -17,6 +17,14 @@ completar la aplicación.
   Comprobar ambas vistas y el formulario desde el navegador.
 - **INI-RF-02**: el frontend y el backend se ejecutan por separado y el primero
   puede consultar una ruta de información del segundo. Comprobar `/backend-info`.
+  El código Python del frontend, incluidas sus pruebas, incorpora anotaciones
+  de tipos para funciones, variables y estructuras de datos, compatibles con
+  Python 3.13, para facilitar su lectura y comprobación estática. La petición
+  de login y su resultado de validación se representan con tipos explícitos;
+  la lógica de formularios se agrupa en ellos o en una clase dedicada, y las
+  rutas de FastAPI delegan en un objeto frontend proporcionado como dependencia.
+  Sus clases, métodos y rutas se documentan en el código y un README del
+  frontend explica su estructura, ejecución y limitaciones.
 - **INI-RF-03**: el backend puede llamar mediante gRPC al `Ping` del servicio
   de cuentas. Comprobar `/api/account/ping`; no implica gestión de cuentas.
   El contrato también declara `VerifyCredentials`, cuya implementación inicial
@@ -42,7 +50,9 @@ completar la aplicación.
   de esos servicios. Los contratos, modelos o código de acceso a datos que se
   reutilicen se organizan como bibliotecas compartidas, no como contenedores;
   cada imagen incorpora explícitamente lo que necesita. Comprobar la estructura
-  y la construcción de los servicios al evolucionar el proyecto.
+  y la construcción de los servicios al evolucionar el proyecto. Los Dockerfile
+  explican sus pasos para el alumnado, incluido el contexto de construcción y
+  la generación de código gRPC donde se utiliza.
 - **INI-RF-09**: el repositorio trae un CI básico con las comprobaciones de la
   [spec de integración continua](../005-integracion-continua/spec.md).
 - **INI-RF-10**: opcionalmente, Compose con `compose.llm.yaml` sustituye el proveedor simulado por

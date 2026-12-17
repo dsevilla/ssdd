@@ -23,7 +23,7 @@ async def account_ping():
     import account_pb2_grpc
     from fastapi import HTTPException
 
-    target = os.environ.get("ACCOUNT_GRPC_TARGET", "account:50051")
+    target: str = os.environ.get("ACCOUNT_GRPC_TARGET", "account:50051")
     try:
         async with grpc.aio.insecure_channel(target) as channel:
             stub = account_pb2_grpc.AccountServiceStub(channel)

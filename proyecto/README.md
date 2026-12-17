@@ -17,6 +17,9 @@ http://localhost:8081/docs muestra la API inicial. Para parar: `docker compose d
 servicios indicados; `frontend` arranca también sus dependencias `backend` y
 `account`. Consultad `compose.yaml` y elegid los servicios que necesitéis.
 
+La estructura, las rutas y el formulario de ejemplo se explican en el
+[README del frontend](frontend/README.md).
+
 Para el primer clúster y el paso posterior a Kubernetes, consulta la
 [guía de P2–P3](docs/kubernetes/README.md).
 
