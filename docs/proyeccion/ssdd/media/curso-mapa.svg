@@ -65,7 +65,7 @@
   <text style="font-size:16px;font-weight:400;fill:#eaf2fb;text-anchor:middle"><tspan x="96" y="288">Conocer</tspan><tspan x="96" y="308">Llamachat</tspan></text>
   <rect x="174" y="246" width="132" height="74" rx="12" fill="#0b0f16" stroke="#5b82bd" stroke-width="3"/>
   <text style="font-size:20px;font-weight:700;fill:#5b82bd;text-anchor:middle"><tspan x="240" y="266">P2</tspan></text>
-  <text style="font-size:16px;font-weight:400;fill:#eaf2fb;text-anchor:middle"><tspan x="240" y="288">Primer</tspan><tspan x="240" y="308">clúster</tspan></text>
+  <text style="font-size:16px;font-weight:400;fill:#eaf2fb;text-anchor:middle"><tspan x="240" y="288">Llamachat</tspan><tspan x="240" y="308">en k8s</tspan></text>
   <rect x="318" y="246" width="132" height="74" rx="12" fill="#0b0f16" stroke="#5b82bd" stroke-width="3"/>
   <text style="font-size:20px;font-weight:700;fill:#5b82bd;text-anchor:middle"><tspan x="384" y="266">P3</tspan></text>
   <text style="font-size:16px;font-weight:400;fill:#eaf2fb;text-anchor:middle"><tspan x="384" y="288">Web, API</tspan><tspan x="384" y="308">y modelo</tspan></text>
