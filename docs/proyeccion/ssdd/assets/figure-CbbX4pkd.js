@@ -1,0 +1,1 @@
+import{B as e,U as t,b as n}from"./modules/shiki-pcCvan3i.js";import{it as r}from"./index-Tb9_rfbH.js";var i={class:`slidev-layout figure l-figure`},a={__name:`figure`,setup(a){let{$slidev:o,$nav:s,$clicksContext:c,$clicks:l,$page:u,$renderContext:d,$frontmatter:f}=r();return(r,a)=>(e(),n(`div`,i,[t(r.$slots,`default`)]))}};export{a as t};
