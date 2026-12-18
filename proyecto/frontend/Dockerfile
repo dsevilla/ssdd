@@ -13,7 +13,8 @@ COPY . .
 # Fase `test`: la imagen base más pytest, para ejecutar las pruebas unitarias del
 # servicio (`make test`). Se construye solo si se pide (`target: test` en Compose).
 FROM base AS test
-RUN pip install --no-cache-dir "pytest>=8,<10"
+# httpx2 es el cliente que usa TestClient de Starlette (con httpx avisa de que está en desuso)
+RUN pip install --no-cache-dir "pytest>=8,<10" "httpx2>=2,<3"
 CMD ["python", "-m", "pytest", "tests", "-v"]
 
 # Fase final, la que se construye por defecto: la imagen que se ejecuta, sin pytest.
