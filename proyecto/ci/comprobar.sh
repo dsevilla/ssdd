@@ -24,6 +24,9 @@ limpiar() {
 }
 trap limpiar EXIT
 
+echo "== Anotaciones de tipos y sintaxis de Python 3.13: ruff (ruff.toml)"
+docker run --rm -v "$PWD":/io -w /io ghcr.io/astral-sh/ruff:0.17.6 check --no-cache
+
 compose --profile test build ${DESDE_CERO:+--no-cache}
 compose up -d
 

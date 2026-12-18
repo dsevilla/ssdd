@@ -17,10 +17,8 @@ completar la aplicación.
   Comprobar ambas vistas y el formulario desde el navegador.
 - **INI-RF-02**: el frontend y el backend se ejecutan por separado y el primero
   puede consultar una ruta de información del segundo. Comprobar `/backend-info`.
-  El código Python del frontend, incluidas sus pruebas, incorpora anotaciones
-  de tipos para funciones, variables y estructuras de datos, compatibles con
-  Python 3.13, para facilitar su lectura y comprobación estática. La petición
-  de login y su resultado de validación se representan con tipos explícitos;
+  El código del frontend cumple INI-RF-11 y además representa la petición
+  de login y su resultado de validación con tipos explícitos;
   la lógica de formularios se agrupa en ellos o en una clase dedicada, y las
   rutas de FastAPI delegan en un objeto frontend proporcionado como dependencia.
   Sus clases, métodos y rutas se documentan en el código y un README del
@@ -60,6 +58,13 @@ completar la aplicación.
   en un volumen, fuera de la imagen y de Git, y se conserva entre arranques.
   Comprobar una petición a `/v1/chat/completions` como se indica en el README.
   Ni las pruebas ni el CI dependen de él
+- **INI-RF-11**: todo el código Python del repositorio (servicios, pruebas y
+  herramientas) lleva anotaciones de tipos completas: parámetros, valores
+  devueltos y variables cuyo tipo no se deduce del valor; genéricos con
+  parámetros (`list[dict[str, str]]`, no `list[dict]`) y la sintaxis de Python
+  3.13 (`X | None`, `def f[T](...)`). `ruff.toml` fija las reglas `ANN` y `UP`
+  y `make lint` las comprueba; se permite `Any` explícito solo donde el dato es
+  JSON sin esquema. El código nuevo del grupo cumple la misma regla
 
 El chat todavía no conecta los servicios. Login real, sesiones, usuarios,
 conversaciones persistentes, créditos, ejecución distribuida

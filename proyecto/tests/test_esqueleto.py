@@ -48,7 +48,10 @@ def test_el_proveedor_simulado_responde_de_forma_predecible(llm: httpx.Client) -
         json={"model": "simulado", "messages": [{"role": "user", "content": "hola"}]},
     )
     assert respuesta.status_code == 200
-    assert respuesta.json()["choices"][0]["message"]["content"] == "Respuesta simulada: hola"
+    assert (
+        respuesta.json()["choices"][0]["message"]["content"]
+        == "Respuesta simulada: hola"
+    )
 
 
 @pytest.mark.req("INI-RF-07")

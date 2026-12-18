@@ -45,6 +45,10 @@ todo al acabar:
 make test
 ```
 
+`make lint` comprueba aparte que todo el código Python lleva anotaciones de tipos
+completas y la sintaxis de Python 3.13 (reglas `ANN` y `UP` de
+[`ruff.toml`](ruff.toml)); `make test` también lo ejecuta antes de construir.
+
 GitHub ejecuta ese mismo [`ci/comprobar.sh`](ci/comprobar.sh) en cada subida y
 solicitud de fusión, según el workflow `.github/workflows/ci.yml` de la raíz del
 repositorio. El resultado se ve en la pestaña *Actions*. Al final de la salida, un

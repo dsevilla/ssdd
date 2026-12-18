@@ -1,0 +1,9 @@
+# Calidad mínima del código Python: `ruff check` desde la raíz del proyecto.
+# ANN exige anotaciones de tipos completas (parámetros y retorno) y UP, la sintaxis
+# moderna de Python 3.13. Se permite `Any` explícito donde el dato es JSON sin esquema.
+target-version = "py313"
+extend-exclude = [".agents", ".specify"]
+
+[lint]
+select = ["E9", "F", "UP", "ANN"]
+ignore = ["ANN401"]

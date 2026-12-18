@@ -18,18 +18,19 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from typing import Any
 
 UPSTREAM = os.environ.get("UPSTREAM", "git@github.com:dsevilla/ssdd.git")
 RAMA = "26-27"
 GRANDE = 500  # líneas cambiadas a partir de las que un commit se señala
 
 
-def run(args, cwd=None):
+def run(args: list[str], cwd: str | Path | None = None) -> str | None:
     r = subprocess.run(args, cwd=cwd, capture_output=True, text=True, errors="replace")
     return r.stdout if r.returncode == 0 else None
 
 
-def commits(repo):
+def commits(repo: str | Path) -> tuple[list[dict[str, Any]], list[str]]:
     avisos = []
     excluir = []
     if run(["git", "fetch", "-q", UPSTREAM, RAMA], repo) is not None:
@@ -56,7 +57,7 @@ def commits(repo):
     return sorted(lista, key=lambda c: c["fc"]), avisos
 
 
-def github(repo):
+def github(repo: str | Path) -> list[str]:
     """Fecha de creación y envíos registrados por GitHub (horas del servidor)."""
     url = (run(["git", "remote", "get-url", "origin"], repo) or "").strip()
     m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(\.git)?$", url)
@@ -78,11 +79,11 @@ def github(repo):
             *envios.strip().splitlines()]
 
 
-def informe(repo, con_github):
+def informe(repo: str | Path, con_github: bool) -> str:
     lista, avisos = commits(repo)
     s = []
 
-    def seccion(t):
+    def seccion(t: str) -> None:
         s.extend(["", t, "=" * len(t)])
 
     s.append(f"Informe de historial, generado el {dt.datetime.now().astimezone():%F %T %z}")
@@ -108,7 +109,9 @@ def informe(repo, con_github):
         s.extend(f"    {n:3d}  {f}" for f, n in veces.most_common(10))
 
     seccion("Commits por semana y autor")
-    semanas = collections.defaultdict(collections.Counter)
+    semanas: collections.defaultdict[str, collections.Counter[str]] = (
+        collections.defaultdict(collections.Counter)
+    )
     for c in lista:
         a, w, _ = c["fa"].isocalendar()
         semanas[f"{a}-S{w:02d}"][c["autor"].split(" <")[0]] += 1
@@ -139,7 +142,7 @@ def informe(repo, con_github):
     return "\n".join(s) + "\n"
 
 
-def main():
+def main() -> None:
     if len(sys.argv) > 1:
         bundle = Path(sys.argv[1]).resolve()
         with tempfile.TemporaryDirectory() as tmp:

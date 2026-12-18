@@ -8,15 +8,23 @@ import account_pb2_grpc
 
 
 class AccountService(account_pb2_grpc.AccountServiceServicer):
-    def Ping(self, request, context):
+    def Ping(
+        self,
+        request: account_pb2.PingRequest,
+        context: grpc.ServicerContext,
+    ) -> account_pb2.PingReply:
         return account_pb2.PingReply(message=request.message)
 
-    def VerifyCredentials(self, request, context):
+    def VerifyCredentials(
+        self,
+        request: account_pb2.VerifyCredentialsRequest,
+        context: grpc.ServicerContext,
+    ) -> account_pb2.VerifyCredentialsReply:
         # TODO: el grupo completará la consulta y verificación de credenciales.
         context.abort(grpc.StatusCode.UNIMPLEMENTED, "Verificación pendiente")
 
 
-def main():
+def main() -> None:
     logging.basicConfig(level=logging.INFO)
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))
     account_pb2_grpc.add_AccountServiceServicer_to_server(AccountService(), server)

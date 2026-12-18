@@ -9,7 +9,8 @@ cambian las direcciones, que se leen de variables de entorno.
 import os
 import time
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Generator, Iterator
+from typing import Any
 
 import httpx
 import pytest
@@ -40,7 +41,9 @@ def aplicacion_arrancada() -> None:
         if pendientes:
             time.sleep(1)
     if pendientes:
-        pytest.exit(f"Servicios que no responden en /health: {', '.join(pendientes)}", 2)
+        pytest.exit(
+            f"Servicios que no responden en /health: {', '.join(pendientes)}", 2
+        )
 
 
 def _cliente(nombre: str) -> Iterator[httpx.Client]:
@@ -84,7 +87,10 @@ _resultados: dict[str, list[tuple[str, str]]] = defaultdict(list)
 
 
 @pytest.hookimpl(hookwrapper=True)
-def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[None]):
+def pytest_runtest_makereport(
+    item: pytest.Item,
+    call: pytest.CallInfo[None],
+) -> Generator[None, Any]:
     informe = (yield).get_result()
     if informe.when == "call" or (informe.when == "setup" and informe.failed):
         for marca in item.iter_markers("req"):
@@ -99,4 +105,6 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
         pruebas = _resultados[requisito]
         correctas = sum(1 for _, resultado in pruebas if resultado == "passed")
         estado = "OK " if correctas == len(pruebas) else "FALLA"
-        terminalreporter.write_line(f"{estado} {requisito}: {correctas}/{len(pruebas)} pruebas")
+        terminalreporter.write_line(
+            f"{estado} {requisito}: {correctas}/{len(pruebas)} pruebas"
+        )

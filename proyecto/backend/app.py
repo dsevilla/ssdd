@@ -4,17 +4,17 @@ app = FastAPI(title="Llamachat: backend inicial")
 
 
 @app.get("/health")
-def health():
+def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
 @app.get("/api/info")
-def info():
+def info() -> dict[str, str]:
     return {"mensaje": "Backend inicial disponible"}
 
 
 @app.get("/api/account/ping")
-async def account_ping():
+async def account_ping() -> dict[str, str]:
     """Ejemplo de llamada interna; no implementa funciones de cuenta."""
     import os
 

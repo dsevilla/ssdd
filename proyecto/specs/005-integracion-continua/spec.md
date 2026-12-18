@@ -22,8 +22,11 @@ sin depender de que alguien se acuerde ni de su equipo.
   como un todo: solo conocen sus direcciones HTTP, que se pasan por variables de
   entorno
 - **CI-RF-09**: las comprobaciones están en las pruebas, no en `ci/comprobar.sh`.
-  Ese guion solo construye, arranca, ejecuta las dos capas y lo elimina; añadir
-  pruebas no lo cambia
+  Ese guion solo analiza el código (CI-RF-11), construye, arranca, ejecuta las dos
+  capas y lo elimina; añadir pruebas no lo cambia
+- **CI-RF-11**: antes de construir, analiza el código Python con `ruff check`
+  (`make lint`), que exige anotaciones de tipos completas y la sintaxis de Python
+  3.13 (INI-RF-11). Falla si el código del grupo no las lleva
 - **CI-RF-10**: cada prueba de aceptación indica el requisito de las specs que
   comprueba (`@pytest.mark.req("INI-RF-04")`) y al terminar se muestra qué
   requisitos se han comprobado y con cuántas pruebas

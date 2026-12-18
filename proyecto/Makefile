@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := setup
-.PHONY: setup feature historial test
+.PHONY: setup feature historial test lint
 
 export FEATURE
 
@@ -11,6 +11,10 @@ feature:
 
 historial:
 	python3 tools/informe-historial.py
+
+# Comprueba anotaciones de tipos y sintaxis moderna (ruff.toml); solo necesita Docker
+lint:
+	@docker run --rm -v "$$PWD":/io -w /io ghcr.io/astral-sh/ruff:0.17.6 check --no-cache
 
 # Construye, arranca y prueba todo (unitarias y de aceptación); lo elimina al acabar
 test:
