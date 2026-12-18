@@ -20,8 +20,8 @@ servicios indicados; `frontend` arranca también sus dependencias `backend` y
 La estructura, las rutas y el formulario de ejemplo se explican en el
 [README del frontend](frontend/README.md).
 
-Para el primer clúster y el paso posterior a Kubernetes, consulta la
-[guía de P2–P3](../docs/kubernetes/README.md).
+Para crear el clúster y llevar Llamachat a Kubernetes, consulta la
+[guía de Kubernetes](../docs/kubernetes/README.md).
 
 El login, chat, registro, créditos, sesiones y Redis están
 pendientes. La página de chat es accesible sin autenticación para revisar la
