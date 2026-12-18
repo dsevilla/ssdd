@@ -29,17 +29,31 @@ maqueta. Bootstrap se carga desde una CDN y requiere conexión; debe resolverse
 su distribución local antes de utilizar el proyecto sin red. La selección de
 formularios y el contrato para sustituir el frontend quedan pendientes.
 
-## Integración continua
+## Pruebas e integración continua
 
-GitHub ejecuta [`ci/comprobar.sh`](ci/comprobar.sh) en cada subida y solicitud de
-fusión, según el workflow `.github/workflows/ci.yml` de la raíz del repositorio.
-El resultado se ve en la pestaña *Actions*. Para ejecutarlo antes en local:
+Hay dos capas de pruebas, las dos con [pytest](https://docs.pytest.org/):
+
+- **Unitarias**, dentro de cada servicio (`<servicio>/tests/`): rápidas, sin red
+  ni otros servicios. Hoy solo el frontend las tiene
+- **De aceptación**, en [`tests/`](tests/): llaman por HTTP a la aplicación
+  entera arrancada, como haría un usuario, sin mirar el código de ningún servicio
+
+Se ejecutan juntas con un solo comando, que construye, arranca, prueba y lo elimina
+todo al acabar:
 
 ```bash
-bash ci/comprobar.sh
+make test
 ```
 
-Qué comprueba y cómo ampliarlo: [spec de integración continua](specs/005-integracion-continua/spec.md).
+GitHub ejecuta ese mismo [`ci/comprobar.sh`](ci/comprobar.sh) en cada subida y
+solicitud de fusión, según el workflow `.github/workflows/ci.yml` de la raíz del
+repositorio. El resultado se ve en la pestaña *Actions*. Al final de la salida, un
+resumen indica **qué requisitos de las specs** se han comprobado y con cuántas
+pruebas (cada prueba se marca con `@pytest.mark.req("INI-RF-04")`).
+
+Para ampliar las pruebas se escriben en `<servicio>/tests/` o en `tests/`:
+`ci/comprobar.sh` no cambia. Qué comprueba el CI y qué debe añadir cada grupo:
+[spec de integración continua](specs/005-integracion-continua/spec.md).
 
 ## Proveedor LLM simulado
 

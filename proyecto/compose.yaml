@@ -27,3 +27,22 @@ services:
     build: ./broker
   purchases:
     build: ./purchases
+
+  # Pruebas: no arrancan con `docker compose up`, solo con `--profile test`
+  # (o con `make test`). Véase tests/ y specs/005-integracion-continua.
+  frontend-unit:
+    # Pruebas unitarias del frontend, dentro de su propia imagen (fase `test`)
+    profiles: [test]
+    build:
+      context: ./frontend
+      target: test
+  tests:
+    # Pruebas de aceptación: llaman por HTTP a la aplicación entera
+    profiles: [test]
+    build: ./tests
+    depends_on:
+      - frontend
+      - backend
+      - llm
+      - broker
+      - purchases

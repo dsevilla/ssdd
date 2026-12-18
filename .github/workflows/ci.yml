@@ -16,4 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Comprobar el proyecto
+        # Mismo comando que `make test`; DESDE_CERO construye sin caché (CI-RF-02)
+        env:
+          DESDE_CERO: "1"
         run: bash proyecto/ci/comprobar.sh

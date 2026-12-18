@@ -65,11 +65,14 @@ sesiones, los límites y el tratamiento de errores.
 
 ## Pruebas
 
-Desde `proyecto/`, con la imagen construida:
+Desde `proyecto/`, con un solo comando (construye la imagen con la fase `test` del
+Dockerfile, que añade pytest, y ejecuta estas pruebas):
 
 ```bash
-docker compose run --rm frontend python -m unittest discover -s tests -v
+docker compose --profile test run --rm frontend-unit
 ```
+
+`make test` ejecuta estas y las de aceptación de toda la aplicación.
 
 Las pruebas comprueban la validación, el HTML y la respuesta cuando el backend no
 está disponible. El [README del proyecto](../README.md) explica el arranque del
