@@ -161,8 +161,9 @@ refina; sus specs nuevas empiezan en la `006`. En Codex, abrir una sesión desde
 habilidades `$speckit-specify`, `$speckit-clarify`, `$speckit-plan` y
 `$speckit-tasks` cuando corresponda.
 
-La [guía breve de specs e IA](docs/especificaciones.md) explica el recorrido y
-cómo seleccionar de nuevo una funcionalidad al retomar el trabajo.
+La [guía breve de specs e IA](docs/especificaciones.md) explica el recorrido,
+cómo utilizar las habilidades incluidas con OpenCode y cómo seleccionar de
+nuevo una funcionalidad al retomar el trabajo.
 
 Para otros agentes, consultar https://github.github.com/spec-kit/integrations/;
 la integración concreta y su sintaxis dependen del agente. Las specs son archivos

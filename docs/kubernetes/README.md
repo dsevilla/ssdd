@@ -15,7 +15,7 @@ Crear un clúster modifica la configuración local de kubectl y consume recursos
 Docker.
 
 ```bash
-k3d cluster create llamachat --agents 0 --wait -p '30080:30080@server:0'
+k3d cluster create llamachat --agents 0 --wait
 k3d node create trabajador --cluster llamachat --role agent
 kubectl config get-contexts
 kubectl --context k3d-llamachat get nodes -o wide
@@ -23,8 +23,7 @@ kubectl --context k3d-llamachat get nodes -o wide
 
 `--agents 0` crea inicialmente solo el servidor; después añadimos un agente para observar ambos nodos. k3d registra el contexto `k3d-llamachat` para el clúster `llamachat`: comprobadlo con `kubectl config get-contexts` y adaptadlo si elegisteis otro nombre.
 
-La opción `-p` publica el puerto 30080 en vuestro equipo; se usará en P5 y por
-sí sola no expone ningún servicio. Esperad a que ambos nodos estén `Ready`. El servidor administra el clúster;
+Esperad a que ambos nodos estén `Ready`. El servidor administra el clúster;
 el agente es otro nodo que puede ejecutar cargas. Un pod es la unidad que
 Kubernetes coloca en un nodo; no hay una copia de la aplicación por nodo salvo
 que el despliegue lo indique.
@@ -87,6 +86,23 @@ Comprobad el estado con `kubectl get`, `kubectl describe` y `kubectl logs`. Si
 falla algo, distinguid un fallo de descarga de imagen, arranque de contenedor o
 comunicación entre servicios antes de cambiar los manifiestos. No hay
 persistencia ni autenticación real en estas etapas.
+
+## P5: acceso a la API externa
+
+Cuando tengáis desplegada la API externa y su Service `NodePort` en el puerto
+30080, publicad ese puerto en el equipo que ejecuta k3d:
+
+```bash
+k3d cluster edit llamachat --port-add '30080:30080@server:0'
+kubectl --context k3d-llamachat -n llamachat get service public-api
+curl -i http://localhost:30080/health
+```
+
+El mapeo se añade al clúster existente, sin recrearlo. Esperad a que la API
+responda; si ya añadisteis el mapeo, no lo repitáis. Para probar desde otro
+equipo, usad la IP del equipo que ejecuta k3d y comprobad que la red y el
+cortafuegos permiten la conexión. El puerto no sustituye la autenticación de la
+API. Si el grupo usa otro nombre de clúster, namespace o Service, adaptadlo.
 
 ## P7: observar y tolerar la caída de Redis
 
