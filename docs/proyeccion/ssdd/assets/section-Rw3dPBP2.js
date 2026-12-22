@@ -1,1 +1,0 @@
-import{B as e,U as t,b as n}from"./modules/shiki-pcCvan3i.js";import{it as r}from"./index-CMK6aDss.js";var i={class:`slidev-layout section l-section`},a={__name:`section`,setup(a){let{$slidev:o,$nav:s,$clicksContext:c,$clicks:l,$page:u,$renderContext:d,$frontmatter:f}=r();return(r,a)=>(e(),n(`div`,i,[t(r.$slots,`default`)]))}};export{a as t};
