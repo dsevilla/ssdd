@@ -105,14 +105,13 @@ equipo, usad la IP del equipo que ejecuta k3d y comprobad que la red y el
 cortafuegos permiten la conexión. El puerto no sustituye la autenticación de la
 API. Si el grupo usa otro nombre de clúster, namespace o Service, adaptadlo.
 
-## P7: observar y tolerar la caída de Redis
+## P7: observar y operar
 
 Ejecutad las órdenes de esta sección desde la raíz del repositorio.
 
-[observabilidad.yaml](observabilidad.yaml) despliega Prometheus y Jaeger;
-[redis-sentinel.yaml](redis-sentinel.yaml), un Redis con primario, réplica y
-tres Sentinel. Son infraestructura de apoyo: leedlos antes de aplicarlos. La
-instrumentación y el cambio en la conexión a Redis son trabajo de vuestro código.
+[observabilidad.yaml](observabilidad.yaml) despliega Prometheus y Jaeger. Es
+infraestructura de apoyo: leedla antes de aplicarla. La instrumentación es
+trabajo de vuestro código.
 
 ```bash
 kubectl --context k3d-llamachat -n "$NS" apply -f docs/kubernetes/observabilidad.yaml
@@ -124,26 +123,11 @@ Prometheus solo consulta los pods con la etiqueta `metrics: "true"` que declaran
 el puerto 8000, en el namespace indicado en su configuración. Los servicios
 envían las trazas a `http://jaeger:4318/v1/traces`.
 
-El nuevo Redis sustituye al de P4 y usa los nombres `redis` y `redis-sentinel`.
-Antes de aplicarlo, retirad vuestro Deployment y Service `redis`: un Service ya
-creado no puede pasar a no tener IP propia. Se pierden las sesiones y la caché.
+Redis sigue siendo el de P4: un solo pod, sin volumen. Si se sustituye, vuelve
+vacío. Se pierden las sesiones y la caché; las cuentas, las compras y las
+conversaciones están en las bases de datos.
 
 ```bash
-kubectl --context k3d-llamachat -n "$NS" delete deployment/redis service/redis
-kubectl --context k3d-llamachat -n "$NS" apply -f docs/kubernetes/redis-sentinel.yaml
-kubectl --context k3d-llamachat -n "$NS" rollout status statefulset/redis
+kubectl --context k3d-llamachat -n "$NS" delete pod -l app=redis
+kubectl --context k3d-llamachat -n "$NS" rollout status deployment/redis
 ```
-
-La aplicación ya no se conecta a `redis:6379`: pregunta a los Sentinel
-(`redis-sentinel-0.redis-sentinel:26379` y los otros dos) por el primario de
-`mymaster`. Para provocar un cambio de primario:
-
-```bash
-kubectl --context k3d-llamachat -n "$NS" exec redis-0 -- redis-cli client pause 30000 all
-kubectl --context k3d-llamachat -n "$NS" exec redis-sentinel-0 -- \
-  redis-cli -p 26379 sentinel get-master-addr-by-name mymaster
-```
-
-La copia entre primario y réplica es asíncrona: al cambiar de primario se pueden
-perder las últimas escrituras. Con un solo nodo k3d, todos los pods comparten
-máquina y no protegen de su caída.
