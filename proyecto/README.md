@@ -20,7 +20,7 @@ docker compose up --build frontend llm broker purchases
 Abrir http://localhost:8080 para ver el login y la maqueta de chat;
 http://localhost:8080/backend-info comprueba la llamada al backend y
 http://localhost:8081/docs muestra la API inicial. Para parar: `docker compose down`.
-`make` prepara el estado local de Spec Kit. Compose construye y arranca los
+`make` genera los módulos gRPC y prepara el estado local de Spec Kit. Compose construye y arranca los
 servicios indicados; `frontend` arranca también sus dependencias `backend` y
 `account`. Consultad `compose.yaml` y elegid los servicios que necesitéis.
 
@@ -170,9 +170,11 @@ implementación final que permita comprobar el resultado.
 
 Compose incluye `account`, un servidor gRPC interno. El contrato compartido
 [`proto/account.proto`](proto/account.proto) define `Ping` y declara
-`VerifyCredentials`, pendiente de implementar; los
-stubs de servidor y cliente se generan al construir las imágenes. Para comprobar
-la llamada real desde el backend HTTP:
+`VerifyCredentials`. Ejecutad `make proto` después de editar el contrato.
+Make genera `account_pb2.py` y `account_pb2_grpc.py` en `generated/`; las
+imágenes copian esos módulos. Para ejecutar Python en local, añadid `generated/`
+al `PYTHONPATH` e instalad las dependencias del servicio. Para comprobar el
+Ping desde el backend HTTP:
 
 ```bash
 curl http://localhost:8081/api/account/ping

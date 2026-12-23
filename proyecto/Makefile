@@ -3,7 +3,7 @@
 
 export FEATURE
 
-setup:
+setup: proto
 	@python3 tools/restore-feature.py
 
 feature:
@@ -19,3 +19,5 @@ lint:
 # Construye, arranca y prueba todo (unitarias y de aceptación); lo elimina al acabar
 test:
 	@bash ci/comprobar.sh
+
+include proto/Makefile

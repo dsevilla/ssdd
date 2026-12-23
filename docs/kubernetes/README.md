@@ -34,6 +34,7 @@ Los nodos del clúster no ven las imágenes del Docker de vuestro equipo: hay qu
 construirlas e importarlas. Desde la raíz del proyecto:
 
 ```bash
+make proto
 docker build -t llamachat/frontend:p2 frontend
 docker build -f backend/Dockerfile -t llamachat/backend:p2 .
 docker build -t llamachat/llm:p2 llm

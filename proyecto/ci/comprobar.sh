@@ -39,6 +39,7 @@ for carpeta in */tests/; do
   fi
 done
 
+make proto
 compose --profile test build ${DESDE_CERO:+--no-cache}
 compose up -d
 

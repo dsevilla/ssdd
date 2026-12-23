@@ -28,12 +28,20 @@ arranques, fuera de la imagen y de Git. Las pruebas y el CI usan el simulador.
   Dockerfile propios. Compose construye y conecta los servicios. Empaquetad
   contratos, modelos y acceso a datos reutilizables como bibliotecas que cada
   imagen incorpora explícitamente. Documentad los pasos del Dockerfile, incluido
-  el contexto de construcción y, cuando proceda, la generación de código gRPC
+  el contexto de construcción. En el esqueleto, `make` prepara la spec y
+  genera los módulos gRPC. `make proto` solo genera los módulos desde
+  `proto/account.proto`, antes de construir imágenes o ejecutar Python
+  fuera de Docker. Los Dockerfile copian los módulos de `generated/`
 - **INI-RF-11**. Anotad parámetros, retornos y variables de tipo no deducible
   en servicios, pruebas y herramientas. Usad genéricos completos
   (`list[dict[str, str]]`) y sintaxis de Python 3.13 (`X | None`, `def f[T](...)`).
   Reservad `Any` explícito para JSON sin esquema. `make lint` ejecuta las reglas
   `ANN` y `UP` de `ruff.toml`
+
+En el servidor gRPC síncrono de cuentas, mantened la firma tipada de
+`VerifyCredentials`: `request` es un `VerifyCredentialsRequest`,
+`context` es un `grpc.ServicerContext` y el resultado normal es un
+`VerifyCredentialsReply`. Los tipos de mensaje se generan desde `account.proto`.
 
 En el [frontend](../../frontend/README.md) (INI-RF-02), la petición de acceso
 y el resultado de validación tienen tipos explícitos. La lógica del formulario

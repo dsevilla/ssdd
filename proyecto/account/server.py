@@ -20,6 +20,7 @@ class AccountService(account_pb2_grpc.AccountServiceServicer):
         request: account_pb2.VerifyCredentialsRequest,
         context: grpc.ServicerContext,
     ) -> account_pb2.VerifyCredentialsReply:
+        """Declara el método que el grupo implementará en P4."""
         # TODO: el grupo completará la consulta y verificación de credenciales.
         context.abort(grpc.StatusCode.UNIMPLEMENTED, "Verificación pendiente")
 

@@ -7,11 +7,8 @@ WORKDIR /app
 COPY account/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# El contrato .proto es compartido con el backend. protoc genera en /app los
-# módulos Python de mensajes (account_pb2.py) y del servicio (account_pb2_grpc.py).
-# -I fija dónde buscar contratos; las dos opciones --*_out fijan el destino.
-COPY proto/ /app/proto/
-RUN python -m grpc_tools.protoc -I/app/proto --python_out=/app --grpc_python_out=/app /app/proto/account.proto
+# make proto prepara el código Python antes de construir esta imagen.
+COPY generated/account_pb2.py generated/account_pb2_grpc.py ./
 
 # El servidor importa esos módulos generados y se inicia al arrancar el contenedor.
 COPY account/server.py .

@@ -3,4 +3,4 @@ uvicorn[standard]>=0.30,<1
 # Cliente HTTP asíncrono para llamar al modelo (P3); lo usa también TestClient
 httpx>=0.27,<1
 grpcio==1.76.0
-grpcio-tools==1.76.0
+protobuf==6.33.6

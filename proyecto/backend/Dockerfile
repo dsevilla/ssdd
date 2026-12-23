@@ -7,10 +7,8 @@ WORKDIR /app
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# El backend es cliente gRPC de account: genera los módulos de mensajes y del
-# servicio desde el mismo contrato. -I indica dónde buscarlo y --*_out el destino.
-COPY proto/ /app/proto/
-RUN python -m grpc_tools.protoc -I/app/proto --python_out=/app --grpc_python_out=/app /app/proto/account.proto
+# make proto prepara el código Python antes de construir esta imagen.
+COPY generated/account_pb2.py generated/account_pb2_grpc.py ./
 
 # Uvicorn carga app desde app.py y escucha en todas las interfaces del contenedor;
 # la publicación del puerto hacia el equipo anfitrión se configura en Compose.

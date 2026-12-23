@@ -1,6 +1,7 @@
 # Integración continua (CI)
 
-En P1 ejecutad `make test` y mirad el resumen. GitHub repite las
+En P1 ejecutad `make test` y mirad el resumen. La comprobación ejecuta
+`make proto` antes de construir las imágenes. GitHub repite las
 comprobaciones en *Actions*. Un resultado en verde solo cubre los casos
 probados. El CI no despliega ni publica la aplicación.
 

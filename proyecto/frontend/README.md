@@ -9,6 +9,7 @@ usuarios ni envía mensajes al proveedor de IA.
 Desde `proyecto/`, construid y arrancad el frontend con sus dependencias:
 
 ```bash
+make proto
 docker compose up --build frontend
 ```
 
