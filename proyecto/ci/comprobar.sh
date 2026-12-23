@@ -27,11 +27,25 @@ trap limpiar EXIT
 echo "== Anotaciones de tipos y sintaxis de Python 3.13: ruff (ruff.toml)"
 docker run --rm -v "$PWD":/io -w /io ghcr.io/astral-sh/ruff:0.17.6 check --no-cache
 
+# Unitarias: cada carpeta <servicio>/tests/ necesita su servicio <servicio>-unit en
+# compose.yaml. Si falta, se para aquí: sus pruebas no se ejecutarían
+shopt -s nullglob
+servicios=$(compose --profile test config --services)
+for carpeta in */tests/; do
+  servicio=${carpeta%/tests/}
+  if ! grep -qx "$servicio-unit" <<<"$servicios"; then
+    echo "Falta el servicio $servicio-unit en compose.yaml: $carpeta no se ejecutaría" >&2
+    exit 1
+  fi
+done
+
 compose --profile test build ${DESDE_CERO:+--no-cache}
 compose up -d
 
-echo "== Pruebas unitarias: frontend"
-compose --profile test run --rm --no-deps frontend-unit
+for unitarias in $(grep -- '-unit$' <<<"$servicios"); do
+  echo "== Pruebas unitarias: ${unitarias%-unit}"
+  compose --profile test run --rm --no-deps "$unitarias"
+done
 
 echo "== Pruebas de aceptación: la aplicación entera"
 compose --profile test run --rm --no-deps tests

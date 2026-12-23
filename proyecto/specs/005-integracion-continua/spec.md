@@ -24,9 +24,12 @@ repetid la misma solicitud y comprobad que solo hay un abono.
 - **CI-RF-08**. Usad pytest en ambas capas. En `<servicio>/tests/` van las
   unitarias, rápidas y sin red ni otros servicios. En `tests/` van las de
   aceptación, que solo conocen las direcciones HTTP de la aplicación y las
-  reciben por variables de entorno
+  reciben por variables de entorno. Para que las unitarias de un servicio se
+  ejecuten, dadle una fase `test` en su Dockerfile y un servicio
+  `<servicio>-unit` en `compose.yaml`, como `frontend-unit`
 - **CI-RF-09**. Escribid las comprobaciones en las pruebas. [El guion](../../ci/comprobar.sh)
-  ya se ocupa del análisis, construcción, arranque, ejecución y limpieza
+  ya se ocupa del análisis, construcción, arranque, ejecución y limpieza:
+  ejecuta todos los servicios `*-unit`, así que no hace falta editarlo
 
 ## Qué hace el CI inicial
 
@@ -34,7 +37,9 @@ repetid la misma solicitud y comprobad que solo hay un abono.
 - **CI-RF-11**. Antes de construir, `make lint` ejecuta `ruff check` y falla
   si detecta infracciones de [INI-RF-11](../002-esqueleto-inicial/spec.md#convenciones-que-mantenéis-al-ampliar-el-código)
 - **CI-RF-02**. Construye desde cero las imágenes de todos los servicios
-- **CI-RF-03**. Como `make test`, ejecuta ambas capas completas y falla si falla alguna prueba
+- **CI-RF-03**. Como `make test`, ejecuta ambas capas completas y falla si falla
+  alguna prueba o si hay una carpeta `<servicio>/tests/` sin su servicio
+  `<servicio>-unit`, para que ninguna se quede sin ejecutar
 - **CI-RF-04**. Arranca la aplicación y comprueba por HTTP, entre otros casos,
   la salud de los servicios y la llamada gRPC `Ping`
 - **CI-RF-05**. Usa el simulador, funciona sin secretos ni servicios de pago
