@@ -1,47 +1,38 @@
-# Entrega final de Llamachat
+# Cómo demostrar la entrega final
 
-Esta especificación es un esqueleto: cada grupo la refina a lo largo del curso
-hasta fijar qué entrega y cómo se comprueba. Parte de la
-[visión](../001-vision/spec.md) y del [punto de partida](../002-esqueleto-inicial/spec.md).
+Preparad las pruebas a medida que avanzáis. En P8, para cada criterio,
+indicad qué esperabais, qué ocurrió y dónde se puede repetir la comprobación.
+Estos ejemplos de evidencia parten de las reglas de la [visión](../001-vision/spec.md).
 
-## Objetivo
+## Cómo demostrar el aislamiento y el cobro
 
-Disponer de Llamachat funcionando de forma distribuida, con las specs, el código
-y las pruebas que permiten reproducirlo, revisarlo y explicarlo.
+Usad dos cuentas de prueba, Ana y Luis. Guardad la conversación de Ana y
+anotad su saldo inicial para poder detectar cambios inesperados.
 
-## Criterios funcionales
+| Criterio | Regla | Evidencia que podéis mostrar |
+| --- | --- | --- |
+| **FIN-RF-01** | [LLC-RF-02](../001-vision/spec.md#conversaciones) y [LLC-RF-08](../001-vision/spec.md#acceso-e-identidad) | Ana inicia sesión, conversa con el simulador y recupera el diálogo desde otra réplica. Tras cerrar sesión, el acceso anterior deja de servir. Incluid errores y límites |
+| **FIN-RF-02** | [API-R2, API-R3 y API-R5](../004-api-externa/spec.md) | Ana crea una clave y la usa desde otro equipo. Con ella no puede actuar como Luis. Tras revocarla, la misma petición devuelve `401` |
+| **FIN-RF-03** | [LLC-RF-03](../001-vision/spec.md#créditos-y-compras) | Consultad una compra, repetid la misma solicitud y provocad la caída de un procesador. Al recuperarse, el saldo refleja un solo abono |
+| **FIN-RF-04** | [LLC-RF-17](../001-vision/spec.md#créditos-y-compras) y [API-R4](../004-api-externa/spec.md#p6-saldo-e-historial) | Con un crédito, enviad a la vez dos peticiones distintas sin acierto de caché, por web y por API. Solo una obtiene respuesta del modelo. Mostrad el único cargo y el saldo cero |
+| **FIN-RF-09** | [LLC-RF-18](../001-vision/spec.md#créditos-y-compras) y [API-R4b](../004-api-externa/spec.md#p6-saldo-e-historial) | Localizad una llamada de Ana en su historial web y por API. Con la sesión y la clave de Luis, verificad que ambas consultas funcionan y solo devuelven sus propias llamadas. Intentad también abrir como Luis la conversación de Ana |
+| **FIN-RF-10** | [LLC-RF-19](../001-vision/spec.md#proveedor-y-caché) | Repetid una petición de Ana, mostrad el acierto, el saldo sin cambios y el coste cero en el historial. Comprobad que Luis no reutiliza esa entrada y que el sistema responde sin caché |
 
-- **FIN-RF-01**: una persona inicia sesión, conversa con el proveedor simulado,
-  recupera su historial y cierra sesión. Refinar con los errores y límites.
-- **FIN-RF-02**: un programa externo usa la API con su clave personal y no puede
-  actuar como otro usuario. Refinar con altas, revocación y errores, según la
-  [spec de la API](../004-api-externa/spec.md).
-- **FIN-RF-03**: una compra simulada se solicita, se consulta y se procesa una
-  sola vez aunque se repita la solicitud o caiga un procesador.
-- **FIN-RF-04**: cada respuesta consume un crédito y no se gasta dos veces el
-  último.
-- **FIN-RF-09**: cada usuario consulta su historial de llamadas y no el de otro.
-- **FIN-RF-10**: una respuesta repetida puede salir de la caché sin entregarse a
-  otro usuario, y sin caché la aplicación sigue respondiendo.
+## Despliegue y pruebas
 
-## Criterios de ejecución
+- **FIN-RF-05**. Mostrad cómo vuestro despliegue en **Kubernetes** cumple
+  [DIS-RF-01 a DIS-RF-07](../001-vision/spec.md#ejecución-distribuida).
+  Por ejemplo, identificad una réplica, provocad su caída y localizad su sustituta
+- **FIN-RF-06**. Reproducid el despliegue completo siguiendo las instrucciones
+  y usando los archivos del repositorio
+- **FIN-RF-11**. Mostrad una ejecución correcta del [CI](../005-integracion-continua/spec.md)
+  que incluya las pruebas del grupo
 
-- **FIN-RF-05**: se cumplen los requisitos de ejecución distribuida de la visión
-  (DIS-RF-01 a DIS-RF-07) en la plataforma elegida y justificada por el grupo.
-- **FIN-RF-06**: se puede reproducir el despliegue completo a partir de los
-  archivos del repositorio y sus instrucciones.
-- **FIN-RF-11**: el [CI](../005-integracion-continua/spec.md) ejecuta las pruebas
-  del grupo y está en verde.
+## Qué aporta el grupo
 
-## Evidencia
+- **FIN-RF-07**. Enlazad cada criterio con la spec refinada, el código, la
+  prueba y su resultado. Indicad los límites conocidos
+- **FIN-RF-08**. Cada integrante puede explicar y modificar su parte sin ayuda
+  de un agente de IA
 
-- **FIN-RF-07**: las specs refinadas, el código, las pruebas con sus resultados y
-  los límites conocidos. Cada criterio anterior se relaciona con la prueba que
-  lo comprueba.
-- **FIN-RF-08**: cada integrante puede explicar y modificar su parte sin ayuda
-  de un agente de IA.
-
-## Pendiente
-
-Formato de la demostración, plazos y forma de evaluación: se concretan con el
-profesorado.
+El profesorado concretará el formato de la demostración, los plazos y la evaluación.

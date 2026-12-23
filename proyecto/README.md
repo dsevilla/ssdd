@@ -1,9 +1,16 @@
 # Llamachat: esqueleto inicial
 
-Punto de partida con frontend FastAPI, Jinja y Bootstrap, backend FastAPI,
-servicio gRPC de cuentas y proveedor LLM simulado en contenedores separados.
-Incluye también un gestor de peticiones y un servicio de compras inicialmente
-vacíos. La interfaz es una maqueta: el recorrido del chat aún debe implementarse.
+Empezad por los [cuatro escenarios y la tabla de P1 a P8](specs/001-vision/spec.md).
+En P1 usad el [inventario inicial](specs/002-esqueleto-inicial/spec.md) para
+comprobar la copia. La web y el modelo simulado ya arrancan por separado.
+En P3 los conectaréis a través del backend.
+
+- [¿Quién incorpora el `broker` al chat?](#gestor-de-peticiones)
+- [¿Cuándo se cobra una respuesta?](specs/001-vision/spec.md#créditos-y-compras)
+- [¿Qué aporta el CI y qué pruebas escribimos?](specs/005-integracion-continua/spec.md)
+- [¿Cómo demostramos el aislamiento entre usuarios?](specs/003-entrega-final/spec.md#cómo-demostrar-el-aislamiento-y-el-cobro)
+
+## Primer arranque
 
 ```bash
 make
@@ -20,44 +27,25 @@ servicios indicados; `frontend` arranca también sus dependencias `backend` y
 La estructura, las rutas y el formulario de ejemplo se explican en el
 [README del frontend](frontend/README.md).
 
-Para crear el clúster y llevar Llamachat a Kubernetes, consulta la
+Para crear el clúster y llevar Llamachat a Kubernetes, consultad la
 [guía de Kubernetes](../docs/kubernetes/README.md).
 
-El login, chat, registro, créditos, sesiones y Redis están
-pendientes. La página de chat es accesible sin autenticación para revisar la
-maqueta. Bootstrap se carga desde una CDN y requiere conexión; debe resolverse
-su distribución local antes de utilizar el proyecto sin red. La selección de
-formularios y el contrato para sustituir el frontend quedan pendientes.
+Podéis abrir el chat sin autenticaros para revisar la maqueta. En P4
+usaréis cuentas de prueba preparadas para verificar el acceso y compartir
+sesiones en Redis. Para esta práctica basta con esas cuentas.
+
+Bootstrap se carga desde una CDN y requiere conexión. Para trabajar sin red
+tendréis que distribuirlo localmente.
 
 ## Pruebas e integración continua
 
-Hay dos capas de pruebas, las dos con [pytest](https://docs.pytest.org/):
+`make test` analiza el código con `make lint`, construye y arranca los servicios,
+ejecuta las pruebas unitarias y de aceptación con pytest y elimina lo que ha
+arrancado. Buscad en el resumen qué requisitos cubren las pruebas.
 
-- **Unitarias**, dentro de cada servicio (`<servicio>/tests/`): rápidas, sin red
-  ni otros servicios. Hoy solo el frontend las tiene
-- **De aceptación**, en [`tests/`](tests/): llaman por HTTP a la aplicación
-  entera arrancada, como haría un usuario, sin mirar el código de ningún servicio
-
-Se ejecutan juntas con un solo comando, que construye, arranca, prueba y lo elimina
-todo al acabar:
-
-```bash
-make test
-```
-
-`make lint` comprueba aparte que todo el código Python lleva anotaciones de tipos
-completas y la sintaxis de Python 3.13 (reglas `ANN` y `UP` de
-[`ruff.toml`](ruff.toml)); `make test` también lo ejecuta antes de construir.
-
-GitHub ejecuta ese mismo [`ci/comprobar.sh`](ci/comprobar.sh) en cada subida y
-solicitud de fusión, según el workflow `.github/workflows/ci.yml` de la raíz del
-repositorio. El resultado se ve en la pestaña *Actions*. Al final de la salida, un
-resumen indica **qué requisitos de las specs** se han comprobado y con cuántas
-pruebas (cada prueba se marca con `@pytest.mark.req("INI-RF-04")`).
-
-Para ampliar las pruebas se escriben en `<servicio>/tests/` o en `tests/`:
-`ci/comprobar.sh` no cambia. Qué comprueba el CI y qué debe añadir cada grupo:
-[spec de integración continua](specs/005-integracion-continua/spec.md).
+GitHub ejecuta [el mismo guion](ci/comprobar.sh) en cada subida y solicitud
+de fusión. Consultad el resultado en *Actions*. Desde P3,
+[añadid y marcad vuestras pruebas](specs/005-integracion-continua/spec.md#qué-añadís-desde-p3).
 
 ## Proveedor LLM simulado
 
@@ -125,12 +113,10 @@ Se puede elegir otro modelo en formato GGUF con
 
 ## Gestor de peticiones
 
-El servicio `broker` es un esqueleto independiente que, por ahora, solo ofrece
-`GET /health` en el puerto 8000 de la red interna. Se contempla que gestione
-peticiones al proveedor y participe en la comprobación de créditos, pero su
-reparto de responsabilidades y sus contratos están por definir. El backend
-todavía no lo utiliza. Este gestor de aplicación no es un broker de mensajería;
-el posible uso de NATS/JetStream para operaciones asíncronas se estudiará aparte.
+Al arrancar, `broker` solo ofrece `GET /health` en el puerto interno 8000.
+En P5 vuestro grupo traslada la llamada al modelo del backend al `broker`.
+Repetid el chat de P3 antes de añadir la persistencia. Este servicio gestiona
+conversaciones. La mensajería para compras se estudia en P6.
 
 ## Compras y bases de datos
 
@@ -150,14 +136,11 @@ recoge los conceptos y posibles mecanismos sin proporcionar una solución cerrad
 
 El proyecto incluye la infraestructura de Spec Kit y habilidades locales para
 Codex en `.agents/skills/`, copiadas de una inicialización de Spec Kit 1.4.8.
-La [constitución](.specify/memory/constitution.md), la
-[visión inicial](specs/001-vision/spec.md) y la
-[spec de la versión entregada](specs/002-esqueleto-inicial/spec.md) son el
-punto de partida, junto con lo que se comprueba en la
-[entrega final](specs/003-entrega-final/spec.md), la
-[API externa](specs/004-api-externa/spec.md) y la
-[integración continua](specs/005-integracion-continua/spec.md). Cada grupo las
-refina; sus specs nuevas empiezan en la `006`. En Codex, abrir una sesión desde este directorio y utilizar las
+La [constitución](.specify/memory/constitution.md) recoge las reglas del proyecto.
+Refinad las specs iniciales y enlazad las pruebas con los
+[criterios de entrega](specs/003-entrega-final/spec.md). Las specs nuevas
+de vuestro grupo empiezan en la `006`. En Codex, abrid una sesión desde este
+directorio y utilizad las
 habilidades `$speckit-specify`, `$speckit-clarify`, `$speckit-plan` y
 `$speckit-tasks` cuando corresponda.
 
@@ -196,6 +179,5 @@ curl http://localhost:8081/api/account/ping
 ```
 
 La respuesta esperada es `{"message":"ping"}`. Es un ejemplo de comunicación,
-no autentica ni gestiona cuentas. La verificación de credenciales, las demás
-operaciones de usuarios, perfiles y créditos, sus contratos y la base de datos se desarrollarán más
-adelante. La conexión gRPC es interna y de desarrollo, sin TLS.
+no autentica ni gestiona cuentas. En P4 completaréis `VerifyCredentials`.
+La conexión gRPC es interna y de desarrollo, sin TLS.
