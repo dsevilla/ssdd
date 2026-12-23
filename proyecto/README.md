@@ -135,7 +135,7 @@ recoge los conceptos y posibles mecanismos sin proporcionar una solución cerrad
 ## Especificaciones y agentes
 
 El proyecto incluye la infraestructura de Spec Kit y habilidades locales para
-Codex en `.agents/skills/`, copiadas de una inicialización de Spec Kit 1.4.8.
+Codex en `.agents/skills/`, generadas por Spec Kit 1.5.1.
 La [constitución](.specify/memory/constitution.md) recoge las reglas del proyecto.
 Refinad las specs iniciales y enlazad las pruebas con los
 [criterios de entrega](specs/003-entrega-final/spec.md). Las specs nuevas
