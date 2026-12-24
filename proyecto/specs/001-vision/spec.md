@@ -3,7 +3,7 @@
 ## Escenarios principales
 
 1. **Conversar.** Ana entra en la web y envía un mensaje al modelo de lenguaje.
-   Otro día recupera el mensaje y la respuesta. Luis no puede verlos.
+   Otro día recupera el mensaje y la respuesta. Bruno no puede verlos.
 2. **Gestionar créditos.** Ana consulta su saldo y pide una compra simulada. La
    compra se acepta, se puede consultar y se refleja en el saldo cuando se
    procesa.

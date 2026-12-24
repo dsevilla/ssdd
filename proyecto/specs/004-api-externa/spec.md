@@ -33,8 +33,8 @@ comprueba la segunda interfaz.
 
 ### Prueba desde otro equipo
 
-Preparad dos usuarios, Ana y Luis. Configurad `LLAMACHAT_URL` con la dirección de Llamachat y
-`LLAMACHAT_API_KEY` con la clave de Ana. Probad también con la de Luis.
+Preparad dos usuarios, Ana y Bruno. Configurad `LLAMACHAT_URL` con la dirección de Llamachat y
+`LLAMACHAT_API_KEY` con la clave de Ana. Probad también con la de Bruno.
 Comprobad a quién se atribuye cada petición. Repetid sin clave, con una
 inventada y con la de Ana tras revocarla. En los tres rechazos esperad
 `401` y verificad que el proveedor no recibió la petición.
@@ -64,7 +64,7 @@ en la web el descuento de un crédito. Consultad la misma llamada por API.
 curl -i "$LLAMACHAT_URL/v1/history" -H "Authorization: Bearer $LLAMACHAT_API_KEY"
 ```
 
-Repetid la consulta con la clave de Luis. Debe ver solo sus llamadas y conservar su
+Repetid la consulta con la clave de Bruno. Debe ver solo sus llamadas y conservar su
 saldo. Volved a usar la clave de Ana, agotad su saldo y comprobad el `402` al pedir otra respuesta.
 Concretad cuánto tiempo se conserva el [historial](../001-vision/spec.md#créditos-y-compras).
 
