@@ -10,16 +10,23 @@ es una web de ejemplo que **no se aplica**.
 
 Si ya tenéis el clúster de Llamachat, **no lo creéis de nuevo**: comprobad su
 nombre y contexto y continuad desde «Imágenes de Llamachat». Los siguientes
-comandos usan el nombre `llamachat`; cambiadlo si vuestro grupo eligió otro.
+comandos usan el nombre `llamachat` para el clúster y el registro; cambiadlo si
+vuestro grupo eligió otro.
 Crear un clúster modifica la configuración local de kubectl y consume recursos de
 Docker.
 
 ```bash
-k3d cluster create llamachat --agents 0 --wait
+k3d registry create llamachat.localhost --port 5111
+k3d cluster create llamachat --agents 0 --wait \
+  --registry-use k3d-llamachat.localhost:5111
 k3d node create trabajador --cluster llamachat --role agent
 kubectl config get-contexts
 kubectl --context k3d-llamachat get nodes -o wide
 ```
+
+El registro local guarda las imágenes que descargarán los nodos. Se crea antes que
+el clúster para poder conectarlo con `--registry-use`; k3d antepone `k3d-` a su
+nombre, y desde vuestro equipo se alcanza en `k3d-llamachat.localhost:5111`.
 
 `--agents 0` crea inicialmente solo el servidor; después añadimos un agente para observar ambos nodos. k3d registra el contexto `k3d-llamachat` para el clúster `llamachat`: comprobadlo con `kubectl config get-contexts` y adaptadlo si elegisteis otro nombre.
 
@@ -31,20 +38,29 @@ que el despliegue lo indique.
 ## P2: imágenes de Llamachat
 
 Los nodos del clúster no ven las imágenes del Docker de vuestro equipo: hay que
-construirlas e importarlas. Desde la raíz del proyecto:
+construirlas con el nombre del registro y publicarlas en él. Desde la raíz del
+proyecto:
 
 ```bash
+R=k3d-llamachat.localhost:5111/llamachat
 make proto
-docker build -t llamachat/frontend:p2 frontend
-docker build -f backend/Dockerfile -t llamachat/backend:p2 .
-docker build -t llamachat/llm:p2 llm
-k3d image import -c llamachat llamachat/frontend:p2 llamachat/backend:p2 llamachat/llm:p2
+docker build -t $R/frontend:p2 frontend
+docker build -f backend/Dockerfile -t $R/backend:p2 .
+docker build -t $R/llm:p2 llm
+docker push $R/frontend:p2
+docker push $R/backend:p2
+docker push $R/llm:p2
 ```
+
+`R` solo abrevia en la terminal: en los manifiestos el nombre se escribe completo,
+por ejemplo `k3d-llamachat.localhost:5111/llamachat/frontend:p2`. Si `docker push` no
+resuelve `k3d-llamachat.localhost`, añadid `127.0.0.1 k3d-llamachat.localhost` a
+`/etc/hosts`.
 
 Los Dockerfiles del backend y de cuentas usan como contexto la raíz del proyecto,
 como indica `compose.yaml`. El nombre y la etiqueta que escribáis en vuestros
-manifiestos deben coincidir con los de la imagen importada. Cuando cambiéis
-código, reconstruid e importad de nuevo; una etiqueta nueva por versión ayuda a
+manifiestos deben coincidir con los de la imagen publicada. Cuando cambiéis
+código, reconstruid y publicad de nuevo; una etiqueta nueva por versión ayuda a
 saber qué imagen ejecuta cada pod.
 
 ## P2: manifiestos y acceso
@@ -75,13 +91,17 @@ empezar de cero la aplicación, `kubectl --context k3d-llamachat delete namespac
 
 ## P3 y siguientes: volver a desplegar
 
-Al cambiar código, reconstruid la imagen con una etiqueta nueva, importadla con
-`k3d image import` y actualizad la etiqueta en el Deployment:
+Al cambiar código, reconstruid la imagen con una etiqueta nueva, publicadla con
+`docker push` y actualizad la etiqueta en el Deployment:
 
 ```bash
-docker build -t llamachat/frontend:p3 frontend
-k3d image import -c llamachat llamachat/frontend:p3
+R=k3d-llamachat.localhost:5111/llamachat
+docker build -t $R/frontend:p3 frontend
+docker push $R/frontend:p3
 ```
+
+Haced lo mismo con cada servicio cuyo código cambie. En P4, por ejemplo, el acceso
+modifica cuentas, backend y frontend.
 
 Comprobad el estado con `kubectl get`, `kubectl describe` y `kubectl logs`. Si
 falla algo, distinguid un fallo de descarga de imagen, arranque de contenedor o
