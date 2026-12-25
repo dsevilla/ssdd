@@ -31,8 +31,8 @@ Para crear el clúster y llevar Llamachat a Kubernetes, consultad la
 [guía de Kubernetes](../docs/kubernetes/README.md).
 
 Podéis abrir el chat sin autenticaros para revisar la maqueta. En P4
-usaréis cuentas de prueba preparadas para verificar el acceso y compartir
-sesiones en Redis. Para esta práctica basta con esas cuentas.
+crearéis unas cuentas de prueba para verificar el acceso y compartir
+sesiones en Redis. El esqueleto no trae ninguna.
 
 Bootstrap se carga desde una CDN y requiere conexión. Para trabajar sin red
 tendréis que distribuirlo localmente.
