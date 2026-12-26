@@ -25,7 +25,8 @@ repetid la misma solicitud y comprobad que solo hay un abono.
 - **CI-RF-08**. Usad pytest en ambas capas. En `<servicio>/tests/` van las
   unitarias, rápidas y sin red ni otros servicios. En `tests/` van las de
   aceptación, que solo conocen las direcciones HTTP de la aplicación y las
-  reciben por variables de entorno. Para que las unitarias de un servicio se
+  reciben por variables de entorno. Única excepción, desde P6: para fijar un
+  saldo o comprobar la concurrencia pueden usar la base de cuentas. Para que las unitarias de un servicio se
   ejecuten, dadle una fase `test` en su Dockerfile y un servicio
   `<servicio>-unit` en `compose.yaml`, como `frontend-unit`
 - **CI-RF-09**. Escribid las comprobaciones en las pruebas. [El guion](../../ci/comprobar.sh)

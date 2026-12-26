@@ -127,14 +127,15 @@ API. Si el grupo usa otro nombre de clúster, namespace o Service, adaptadlo.
 
 ## P7: observar y operar
 
-Ejecutad las órdenes de esta sección desde la raíz del repositorio.
+Ejecutad las órdenes de esta sección desde `proyecto/`, como las demás.
 
 [observabilidad.yaml](observabilidad.yaml) despliega Prometheus y Jaeger. Es
 infraestructura de apoyo: leedla antes de aplicarla. La instrumentación es
 trabajo de vuestro código.
 
 ```bash
-kubectl --context k3d-llamachat -n "$NS" apply -f docs/kubernetes/observabilidad.yaml
+NS=llamachat
+kubectl --context k3d-llamachat -n "$NS" apply -f ../docs/kubernetes/observabilidad.yaml
 kubectl --context k3d-llamachat -n "$NS" port-forward service/prometheus 9090:9090
 kubectl --context k3d-llamachat -n "$NS" port-forward service/jaeger 16686:16686
 ```
