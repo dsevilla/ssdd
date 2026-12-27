@@ -1,4 +1,4 @@
-"""Esqueleto del servicio de compras; las operaciones se desarrollarán en P6."""
+"""Esqueleto del servicio de compras; las operaciones se desarrollarán en P7."""
 
 from typing import Any
 

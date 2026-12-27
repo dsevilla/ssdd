@@ -14,7 +14,7 @@ modelo simulado. La [visión](../001-vision/spec.md) sitúa los cambios posterio
 | **INI-RF-03** | Pedid `/api/account/ping` al backend. Recibiréis `{"message":"ping"}` de cuentas por gRPC | `VerifyCredentials` ya está declarado y responde `UNIMPLEMENTED` |
 | **INI-RF-04** | Probad `/health` y el [ejemplo HTTP del simulador](../../README.md#proveedor-llm-simulado). A «Hola» responde «Respuesta simulada: Hola» | `llm` ofrece un subconjunto de OpenAI en `/v1/chat/completions`. Es interno |
 | **INI-RF-06** | El gestor de peticiones `broker` responde a `GET /health` | Todavía no llama al modelo ni comprueba créditos |
-| **INI-RF-07** | El servicio de compras `purchases` responde a `GET /health` | Crear o consultar compras devuelve HTTP `501` hasta P6 |
+| **INI-RF-07** | El servicio de compras `purchases` responde a `GET /health` | Crear o consultar compras devuelve HTTP `501` hasta P7 |
 | **INI-RF-09** | Ejecutad `make test` y consultad el resumen de [integración continua](../005-integracion-continua/spec.md) | Solo cubre los casos que ya tienen prueba |
 
 **INI-RF-10** (opcional). Con `compose.llm.yaml` podéis [repetir la petición

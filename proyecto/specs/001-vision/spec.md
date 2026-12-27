@@ -23,11 +23,12 @@ Buscad vuestra práctica. Los 65 identificadores de las cinco especificaciones
 | P1 | [Esqueleto y pruebas](../002-esqueleto-inicial/spec.md) | Preparad vuestra copia, arrancad los servicios y ejecutad `make test` | El grupo puede reproducir el arranque |
 | P2 | Arranque local con Compose | Desplegad la web, el backend y el simulador en el clúster | Los servicios se encuentran por nombre |
 | P3 | El simulador responde por separado | Validad el mensaje en el backend y llamad desde ahí al simulador | La web muestra la respuesta y rechaza mensajes en blanco |
-| P4 | Cuentas responde a `Ping` | Verificad las credenciales de cuentas de prueba por gRPC y compartid la sesión en Redis | Otra réplica acepta la sesión y respeta el cierre |
-| P5 | Chat y sesión. El gestor `broker` solo ofrece `/health` | Trasladad la llamada al modelo al `broker`, guardad conversaciones y después añadid la [API con clave](../004-api-externa/spec.md) | Cada usuario recupera solo lo suyo y puede usar un cliente externo |
-| P6 | Web y API identifican al usuario | Añadid saldo, historial de llamadas, compras y caché compartida | Web y API gastan del mismo saldo y repetir una compra solo produce un abono |
-| P7 | Servicios con estado compartido | Observad las réplicas, provocad fallos y ensayad la recuperación y la actualización | Podéis identificar qué réplica falló y revertir una versión |
-| P8 | Sistema integrado | Reproducid el despliegue y reunid las [evidencias de entrega](../003-entrega-final/spec.md) | Cada integrante explica y modifica su parte |
+| P4 | El chat está abierto a cualquiera | Verificad en el backend las credenciales de cuentas de prueba y compartid la sesión en Redis | Otra réplica acepta la sesión y respeta el cierre |
+| P5 | Acceso y sesión. Cuentas (`account`) responde a `Ping` | Llevad las cuentas de prueba a su servicio y verificadlas por gRPC | El acceso sigue igual y, si falla cuentas, quien ya había entrado sigue conversando |
+| P6 | Chat y sesión. El gestor `broker` solo ofrece `/health` | Trasladad la llamada al modelo al `broker`, guardad conversaciones y después añadid la [API con clave](../004-api-externa/spec.md) | Cada usuario recupera solo lo suyo y puede usar un cliente externo |
+| P7 | Web y API identifican al usuario | Añadid saldo, historial de llamadas, compras y caché compartida | Web y API gastan del mismo saldo y repetir una compra solo produce un abono |
+| P8 | Servicios con estado compartido | Observad las réplicas, provocad fallos y ensayad la recuperación y la actualización | Podéis identificar qué réplica falló y revertir una versión |
+| P9 | Sistema integrado | Reproducid el despliegue y reunid las [evidencias de entrega](../003-entrega-final/spec.md) | Cada integrante explica y modifica su parte |
 
 A partir de P3, escribid antes de programar qué cambiará y cómo lo
 comprobaréis. Numerad vuestras specs a partir de la `006`. Por ejemplo, si enviáis solo
@@ -63,7 +64,7 @@ sus pruebas y los contratos de la interfaz.
 
 ### Créditos y compras
 
-En P6 distinguís dos operaciones. Una compra añade saldo cuando se procesa.
+En P7 distinguís dos operaciones. Una compra añade saldo cuando se procesa.
 Solo se descuenta un crédito cuando el modelo genera una respuesta nueva.
 
 - **LLC-RF-03**: cada usuario tiene un saldo, que se renueva mediante una compra

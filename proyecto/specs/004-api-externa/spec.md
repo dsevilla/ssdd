@@ -1,10 +1,10 @@
 # API REST externa con clave de usuario
 
-En P5, después de guardar conversaciones, concretad en una spec propia
-cómo usará Llamachat un programa de otro equipo. En P6 añadiréis el cobro
-y el historial de llamadas. En P8 demostraréis ambos accesos juntos.
+En P6, después de guardar conversaciones, concretad en una spec propia
+cómo usará Llamachat un programa de otro equipo. En P7 añadiréis el cobro
+y el historial de llamadas. En P9 demostraréis ambos accesos juntos.
 
-## P5. Acceso con clave
+## P6. Acceso con clave
 
 El cliente envía su clave personal a **Llamachat**. El servicio `broker`
 llama al **proveedor interno**. Aunque ambas peticiones usen la ruta
@@ -48,7 +48,7 @@ curl -i "$LLAMACHAT_URL/v1/chat/completions" \
 
 Concretad los nombres de modelo, el formato de los errores y la política de claves.
 
-## P6. Saldo e historial
+## P7. Saldo e historial
 
 - **API-R4**: la petición usa el mismo usuario y saldo que el acceso web. Aplicad
   [LLC-RF-17](../001-vision/spec.md#créditos-y-compras) y registrad con coste cero

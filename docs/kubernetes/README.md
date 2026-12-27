@@ -100,15 +100,30 @@ docker build -t $R/frontend:p3 frontend
 docker push $R/frontend:p3
 ```
 
-Haced lo mismo con cada servicio cuyo código cambie. En P4, por ejemplo, el acceso
-modifica cuentas, backend y frontend.
+Haced lo mismo con cada servicio cuyo código cambie.
+
+### Desde P4, con `make`
+
+[despliegue.mk](despliegue.mk) hace lo anterior para todos los servicios que tengan un
+manifiesto en `k8s/`. Desde `proyecto/`:
+
+```bash
+cp ../docs/kubernetes/despliegue.mk .
+echo 'include despliegue.mk' >> Makefile
+make -n publish deploy V=p4-make    # enseña las órdenes, sin ejecutarlas
+make publish deploy V=p4-make
+```
+
+`publish` construye y publica las imágenes con esa etiqueta y la escribe en `k8s/`;
+`deploy` aplica el directorio y espera a todos los Deployments. Si vuestro clúster,
+registro o namespace se llaman de otra forma, cambiadlo al principio del fichero.
 
 Comprobad el estado con `kubectl get`, `kubectl describe` y `kubectl logs`. Si
 falla algo, distinguid un fallo de descarga de imagen, arranque de contenedor o
 comunicación entre servicios antes de cambiar los manifiestos. No hay
 persistencia ni autenticación real en estas etapas.
 
-## P5: acceso a la API externa
+## P6: acceso a la API externa
 
 Cuando tengáis desplegada la API externa y su Service `NodePort` en el puerto
 30080, publicad ese puerto en el equipo que ejecuta k3d:
@@ -125,7 +140,7 @@ equipo, usad la IP del equipo que ejecuta k3d y comprobad que la red y el
 cortafuegos permiten la conexión. El puerto no sustituye la autenticación de la
 API. Si el grupo usa otro nombre de clúster, namespace o Service, adaptadlo.
 
-## P7: observar y operar
+## P8: observar y operar
 
 Ejecutad las órdenes de esta sección desde `proyecto/`, como las demás.
 

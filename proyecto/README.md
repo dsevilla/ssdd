@@ -1,6 +1,6 @@
 # Llamachat: esqueleto inicial
 
-Empezad por los [cuatro escenarios y la tabla de P1 a P8](specs/001-vision/spec.md).
+Empezad por los [cuatro escenarios y la tabla de P1 a P9](specs/001-vision/spec.md).
 En P1 usad el [inventario inicial](specs/002-esqueleto-inicial/spec.md) para
 comprobar la copia. La web y el modelo simulado ya arrancan por separado.
 En P3 los conectaréis a través del backend.
@@ -114,14 +114,14 @@ Se puede elegir otro modelo en formato GGUF con
 ## Gestor de peticiones
 
 Al arrancar, `broker` solo ofrece `GET /health` en el puerto interno 8000.
-En P5 vuestro grupo traslada la llamada al modelo del backend al `broker`.
+En P6 vuestro grupo traslada la llamada al modelo del backend al `broker`.
 Repetid el chat de P3 antes de añadir la persistencia. Este servicio gestiona
-conversaciones. La mensajería para compras se estudia en P6.
+conversaciones. La mensajería para compras se estudia en P7.
 
 ## Compras y bases de datos
 
 El servicio `purchases` está preparado en Compose con `/health`; los endpoints
-de creación y consulta responden `501` mientras no estén implementados. En P6
+de creación y consulta responden `501` mientras no estén implementados. En P7
 se desarrollará la compra asíncrona con estado consultable y varias réplicas.
 
 Se prevén dos almacenamientos diferenciados: uno para conversaciones y otro de
@@ -181,5 +181,5 @@ curl http://localhost:8081/api/account/ping
 ```
 
 La respuesta esperada es `{"message":"ping"}`. Es un ejemplo de comunicación,
-no autentica ni gestiona cuentas. En P4 completaréis `VerifyCredentials`.
+no autentica ni gestiona cuentas. En P5 completaréis `VerifyCredentials`.
 La conexión gRPC es interna y de desarrollo, sin TLS.

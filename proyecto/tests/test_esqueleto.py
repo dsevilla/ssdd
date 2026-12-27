@@ -1,7 +1,7 @@
 """Lo que el esqueleto inicial promete (specs/002-esqueleto-inicial).
 
 Algunas pruebas describen cosas que todavía no existen: `test_la_compra_esta_pendiente`
-comprueba el 501 de ahora y cambiará en P6, cuando la compra se implemente. Cambiar
+comprueba el 501 de ahora y cambiará en P7, cuando la compra se implemente. Cambiar
 una prueba así es correcto: cambia el requisito, no se trata de que el CI pase.
 """
 

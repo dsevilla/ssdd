@@ -16,7 +16,7 @@ probados. El CI no despliega ni publica la aplicación.
   El resumen muestra cuántas pruebas se ejecutaron por requisito
 
 Por ejemplo, [la prueba de compras](../../tests/test_esqueleto.py) lleva
-`@pytest.mark.req("INI-RF-07")` y espera `501`. En P6 actualizad la prueba y
+`@pytest.mark.req("INI-RF-07")` y espera `501`. En P7 actualizad la prueba y
 su marca. Para verificar [LLC-RF-03](../001-vision/spec.md#créditos-y-compras),
 repetid la misma solicitud y comprobad que solo hay un abono.
 
@@ -25,7 +25,7 @@ repetid la misma solicitud y comprobad que solo hay un abono.
 - **CI-RF-08**. Usad pytest en ambas capas. En `<servicio>/tests/` van las
   unitarias, rápidas y sin red ni otros servicios. En `tests/` van las de
   aceptación, que solo conocen las direcciones HTTP de la aplicación y las
-  reciben por variables de entorno. Única excepción, desde P6: para fijar un
+  reciben por variables de entorno. Única excepción, desde P7: para fijar un
   saldo o comprobar la concurrencia pueden usar la base de cuentas. Para que las unitarias de un servicio se
   ejecuten, dadle una fase `test` en su Dockerfile y un servicio
   `<servicio>-unit` en `compose.yaml`, como `frontend-unit`
