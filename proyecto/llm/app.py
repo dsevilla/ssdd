@@ -1,9 +1,7 @@
 """Proveedor simulado para practicar el recorrido de una petición de chat."""
 
-from typing import Any
-
 from fastapi import FastAPI
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, JsonValue
 
 app = FastAPI(title="Llamachat: proveedor simulado")
 
@@ -24,7 +22,7 @@ def health() -> dict[str, str]:
 
 
 @app.post("/v1/chat/completions")
-def chat_completions(request: ChatRequest) -> dict[str, Any]:
+def chat_completions(request: ChatRequest) -> dict[str, JsonValue]:
     """Devuelve una respuesta predecible, sin ejecutar un modelo."""
     return {
         "model": request.model,

@@ -1,7 +1,5 @@
 """Esqueleto del servicio de compras; las operaciones se desarrollarán en P7."""
 
-from typing import Any
-
 from fastapi import FastAPI, HTTPException
 
 app = FastAPI(title="Llamachat: servicio de compras inicial")
@@ -18,5 +16,5 @@ def create_purchase() -> dict[str, str]:
 
 
 @app.get("/purchases/{purchase_id}")
-def get_purchase(purchase_id: str) -> dict[str, Any]:
+def get_purchase(purchase_id: str) -> dict[str, str | int]:
     raise HTTPException(status_code=501, detail="Consulta pendiente de implementar")

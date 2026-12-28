@@ -39,7 +39,9 @@ class FormFactory:
                 raise ValueError(f"Widget no soportado: {widget}")
             field_class = PasswordField if widget == "password" else StringField
             attributes: dict[str, str] = {"type": "email"} if field.annotation is EmailStr else {}
-            fields[name] = field_class(field.title or name, render_kw=attributes)
+            fields[name] = UnboundField(
+                field_class, field.title or name, render_kw=attributes
+            )
         return type(f"{model.__name__}Form", (Form,), fields)
 
 

@@ -10,10 +10,10 @@ import os
 import time
 from collections import defaultdict
 from collections.abc import Generator, Iterator
-from typing import Any
 
 import httpx
 import pytest
+from pluggy import Result
 
 # Dirección de cada servicio; por defecto, las de la red de Compose
 SERVICIOS: dict[str, str] = {
@@ -90,7 +90,7 @@ _resultados: dict[str, list[tuple[str, str]]] = defaultdict(list)
 def pytest_runtest_makereport(
     item: pytest.Item,
     call: pytest.CallInfo[None],
-) -> Generator[None, Any]:
+) -> Generator[None, Result[pytest.TestReport]]:
     informe = (yield).get_result()
     if informe.when == "call" or (informe.when == "setup" and informe.failed):
         for marca in item.iter_markers("req"):

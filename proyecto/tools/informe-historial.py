@@ -18,7 +18,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import Any
+from typing import TypedDict
 
 UPSTREAM = os.environ.get("UPSTREAM", "git@github.com:dsevilla/ssdd.git")
 RAMA = "26-27"
@@ -30,7 +30,20 @@ def run(args: list[str], cwd: str | Path | None = None) -> str | None:
     return r.stdout if r.returncode == 0 else None
 
 
-def commits(repo: str | Path) -> tuple[list[dict[str, Any]], list[str]]:
+class Commit(TypedDict):
+    """Un commit del historial; `ficheros` lleva líneas añadidas, borradas y ruta."""
+
+    h: str
+    autor: str
+    fa: dt.datetime
+    fc: dt.datetime
+    fusion: bool
+    asunto: str
+    coautores: str
+    ficheros: list[tuple[int, int, str]]
+
+
+def commits(repo: str | Path) -> tuple[list[Commit], list[str]]:
     avisos = []
     excluir = []
     if run(["git", "fetch", "-q", UPSTREAM, RAMA], repo) is not None:
@@ -51,9 +64,9 @@ def commits(repo: str | Path) -> tuple[list[dict[str, Any]], list[str]]:
             mas, menos, nombre = linea.split("\t", 2)
             ficheros.append((int(mas) if mas.isdigit() else 0,
                              int(menos) if menos.isdigit() else 0, nombre))
-        lista.append(dict(h=h, autor=autor, fa=dt.datetime.fromisoformat(fa),
-                          fc=dt.datetime.fromisoformat(fc), fusion=len(padres.split()) > 1,
-                          asunto=asunto, coautores=coautores.strip(), ficheros=ficheros))
+        lista.append(Commit(h=h, autor=autor, fa=dt.datetime.fromisoformat(fa),
+                            fc=dt.datetime.fromisoformat(fc), fusion=len(padres.split()) > 1,
+                            asunto=asunto, coautores=coautores.strip(), ficheros=ficheros))
     return sorted(lista, key=lambda c: c["fc"]), avisos
 
 
