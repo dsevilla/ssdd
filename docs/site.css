@@ -10,15 +10,21 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; display: grid; grid-template-columns: clamp(17rem, 21vw, 25rem) minmax(0, 1fr); }
-aside { height: 100vh; position: sticky; top: 0; padding: 2rem 1.5rem; background: #0d1525; border-right: 1px solid #293749; overflow: auto; }
+/* El panal de `fondo-sitio.js`, detrás de todo. Los paneles lo tapan */
+.fondo-red { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+aside { height: 100vh; position: sticky; top: 0; z-index: 2; padding: 2rem 1.5rem; background: #0d1525; border-right: 1px solid #293749; overflow: auto; }
 .brand { font-weight: 850; font-size: 1.6rem; color: #79e3dc; text-decoration: none; }
 .brand small { display: block; color: #9eafc3; font-size: .75rem; letter-spacing: .1em; margin-top: .4rem; }
 nav { display: grid; gap: .45rem; margin-top: 2rem; }
 nav a { color: #b4c3d5; text-decoration: none; font-size: 1rem; padding: .3rem 0; }
 nav a:hover { color: #79e3dc; }
 main { width: 100%; padding: 0 clamp(1.5rem, 3.5vw, 6rem) 2rem; }
-.hero { min-height: 30rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 6rem 0 5rem; border-bottom: 1px solid #293749; background: radial-gradient(ellipse at 75% 30%, #163b50 0, transparent 58%); }
+.hero { min-height: 30rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 6rem 0 5rem; border-bottom: 1px solid #293749; background: radial-gradient(ellipse 55% 75% at 70% 38%, #163b50b0 0, transparent 54%); }
 .hero-copy { position: relative; z-index: 1; }
+/* Penumbra tras los textos sin panel, para que el panal no estorbe al leer */
+.hero-copy::before, .group > h2::before { content: ""; position: absolute; z-index: -1; inset: -2.5rem -3rem; background: #090e1bd9; filter: blur(1.6rem); }
+.group > h2 { position: relative; z-index: 0; width: fit-content; }
+.group > .eyebrow { position: relative; z-index: 1; }
 .hero-logo { position: relative; flex: 0 0 clamp(11rem, 22vw, 20rem); aspect-ratio: 1.5; }
 .hero-logo img, .hero-logo span { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .hero-logo img { animation: logo-glow 24s ease-in-out 1s infinite; }
@@ -36,7 +42,7 @@ h2 { font-size: 2rem; margin: .2rem 0 1.6rem; }
 .lead { color: #b5c5d6; font-size: 1.2rem; max-width: 48rem; line-height: 1.6; }
 .eyebrow { color: #70d9d3; text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 700; }
 .group { padding-top: 4rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
+.cards { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: 1rem; }
 .card { min-height: 14rem; display: flex; flex-direction: column; background: #111c2c; border: 1px solid #26384b; border-radius: 14px; padding: 1.5rem; }
 .card h3 { margin: 0; font-size: 1.3rem; }
 .card p { color: #a8b8c8; line-height: 1.5; font-size: 1.05rem; }
